@@ -1,0 +1,17 @@
+# Secrets - never commit real API keys
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Design checker output (browser profile, screenshots, reports): local only
+frontend/.taste-skill/

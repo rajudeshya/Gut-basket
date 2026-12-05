@@ -1,0 +1,183 @@
+/* login.css: the sign-in page. Loaded after style.css.
+   Wide screens: one full-viewport split, photo on the left (7 of 12 columns),
+   form on the right (5 of 12). The page itself never scrolls.
+   Phones: a short photo strip on top, the form below. */
+
+/* ---------- Layout ---------- */
+.login {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  height: 100vh;       /* fallback for browsers without svh */
+  height: 100svh;      /* exactly one screen tall */
+  overflow: hidden;
+}
+
+/* ---------- Photo ---------- */
+.login__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--roast);
+}
+.login__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 72%;   /* keeps the roaster drum and the cooling tray in frame */
+}
+/* A dark scrim at the bottom so the caption reads (the only gradient on this page) */
+.login__photo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background: linear-gradient(to top, rgba(23, 17, 13, 0.82), rgba(23, 17, 13, 0));
+  pointer-events: none;
+}
+/* A soft shade at the top so the brand mark reads over the bright lamps */
+.login__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 7rem;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(23, 17, 13, 0.55), rgba(23, 17, 13, 0));
+  pointer-events: none;
+}
+
+.login__caption {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: clamp(1.5rem, 5vh, 3.5rem);
+  color: var(--on-roast);
+}
+.login__caption .label {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--on-roast-muted);
+}
+.login__caption p:last-child {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.2vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* The header sits on the photo: brand at the photo's left edge, no row of its own.
+   It only holds the brand, so let clicks through everywhere else. */
+.login-page .site-header { pointer-events: none; }
+.login-page .site-header .brand { pointer-events: auto; }
+.login-page .site-header__inner {
+  width: auto;
+  margin: 0;
+  padding-inline: var(--gut);
+}
+
+/* ---------- Form panel ---------- */
+.login__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 2rem var(--gut);
+  background: var(--paper);
+}
+.login__form { width: 100%; max-width: 26rem; }
+
+.login__form .label { display: block; margin-bottom: 0.75rem; color: var(--ember); }
+.login__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.login__lead { margin: 0 0 1.75rem; color: var(--muted); }
+
+.login__form .btn { width: 100%; margin-top: 0.25rem; }
+
+.guest { margin: 1.25rem 0 0; font-size: 0.9375rem; }
+
+/* Demo note: one short line, then one muted sentence, set off by a hairline */
+.login__note {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.login__note p { margin: 0; }
+.login__demo { margin-bottom: 0.35rem !important; font-size: 0.9375rem; color: var(--ink); }
+.login__note code {
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- Short screens: tighten so the form still fits without scrolling ---------- */
+@media (min-width: 860px) and (max-height: 760px) {
+  .login__panel { padding-block: 1rem; }
+  .login__form .label { margin-bottom: 0.5rem; }
+  .login__title { margin-bottom: 0.5rem; font-size: 2.5rem; }
+  .login__lead { margin-bottom: 1rem; }
+  .login__form .field,
+  .login__form .btn { min-height: 2.75rem; }
+  .login__form .field__label { margin-bottom: 0.35rem; }
+  .login__form .field__error { margin-bottom: 0.1rem; }
+  .login__form .remember { min-height: 2rem; margin-bottom: 0.5rem; }
+  .guest { margin-top: 0.9rem; }
+  .login__note { margin-top: 1rem; padding-top: 0.9rem; }
+}
+
+/* ---------- Phones and small tablets: strip on top, form below, page may scroll ---------- */
+@media (max-width: 859px) {
+  .login {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .login__photo { height: 30vh; min-height: 13rem; }
+  .login__photo img { object-position: 60% 70%; }
+  .login__caption { bottom: 1rem; }
+  .login__caption .label { display: none; }
+  .login__caption p:last-child { font-size: 1.75rem; }
+  .login__panel { padding: 2.5rem var(--gut) 3rem; }
+  .login__form { max-width: 28rem; margin-inline: auto; }
+}
+
+/* ---------- Motion (only when motion is allowed: html.js-motion) ---------- */
+@keyframes login-wipe {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0); }
+}
+@keyframes login-settle {
+  from { scale: 1.08; }
+  to   { scale: 1; }
+}
+@keyframes login-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.js-motion .login__photo {
+  animation: login-wipe 800ms var(--ease-out) both;
+}
+.js-motion .login__photo img {
+  animation: login-settle 900ms var(--ease-out) both;
+}
+.js-motion .login__caption {
+  animation: login-rise 600ms var(--ease-out) 300ms both;
+}
+/* Form pieces rise one after another: 60ms apart, the last starts at ~480ms and ends before 900ms */
+.js-motion .login__item {
+  animation: login-rise 450ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}

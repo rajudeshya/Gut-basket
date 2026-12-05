@@ -1,0 +1,176 @@
+[
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within 7 days. Please keep it refrigerated at 2–6°C.",
+    "input_tokens": 246,
+    "output_tokens": 28,
+    "latency_s": 0.67,
+    "retrieved_ids": [
+      "kb-010",
+      "kb-001",
+      "kb-016"
+    ]
+  },
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep it in the fridge for 12–16 hours, and then strain it.",
+    "input_tokens": 246,
+    "output_tokens": 41,
+    "latency_s": 0.44,
+    "retrieved_ids": [
+      "kb-002",
+      "kb-006",
+      "kb-009"
+    ]
+  },
+  {
+    "question": "How should I make iced coffee with your instant coffee?",
+    "answer": "To make iced coffee with Daily Brew instant coffee, please follow these steps:\n\n1. Dissolve 1 teaspoon of instant coffee in 2 tablespoons of warm water.\n2. Add 150 ml of cold milk.\n3. Add ice.",
+    "input_tokens": 249,
+    "output_tokens": 55,
+    "latency_s": 0.4,
+    "retrieved_ids": [
+      "kb-006",
+      "kb-002",
+      "kb-009"
+    ]
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+    "input_tokens": 234,
+    "output_tokens": 23,
+    "latency_s": 0.35,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-009",
+      "kb-011"
+    ]
+  },
+  {
+    "question": "Is the Hazelnut Cold Brew vegan, and does it have sugar?",
+    "answer": "Yes, the Hazelnut Cold Brew is vegan, as all Daily Brew drinks are dairy-free and vegan. It does contain sugar, with about 6 g of sugar per bottle.",
+    "input_tokens": 277,
+    "output_tokens": 38,
+    "latency_s": 0.37,
+    "retrieved_ids": [
+      "kb-009",
+      "kb-008",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "What is the price of the Arabica coffee beans?",
+    "answer": "The Arabica Coffee Beans (250 g) are priced at ₹399.",
+    "input_tokens": 273,
+    "output_tokens": 20,
+    "latency_s": 0.53,
+    "retrieved_ids": [
+      "kb-008",
+      "kb-009",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "Is there a discount on my first order?",
+    "answer": "Yes! You can get a flat 15% off on your first order by using the code **BREW15**.",
+    "input_tokens": 213,
+    "output_tokens": 27,
+    "latency_s": 0.41,
+    "retrieved_ids": [
+      "kb-012",
+      "kb-013",
+      "kb-004"
+    ]
+  },
+  {
+    "question": "Can I cancel my order after it has shipped?",
+    "answer": "No, once an order has shipped, it cannot be cancelled. However, you can refuse the delivery, and the refund will be processed after the package returns to us.",
+    "input_tokens": 228,
+    "output_tokens": 35,
+    "latency_s": 0.38,
+    "retrieved_ids": [
+      "kb-015",
+      "kb-014",
+      "kb-013"
+    ]
+  },
+  {
+    "question": "Can I drink cold brew while pregnant?",
+    "answer": "I am not sure, as I cannot provide medical advice. Daily Brew products are food, not medicine, and for pregnancy questions, I advise you to consult your doctor. I can offer to connect you to the support team if you have further questions about our products.",
+    "input_tokens": 229,
+    "output_tokens": 54,
+    "latency_s": 0.4,
+    "retrieved_ids": [
+      "kb-011",
+      "kb-003",
+      "kb-009"
+    ]
+  },
+  {
+    "question": "I take blood pressure medicine. Is it safe for me to drink your coffee?",
+    "answer": "I am not sure if it is safe for you to drink our coffee while taking blood pressure medicine. Since Daily Brew products are food, not medicine, and you have a health condition, I advise you to consult your doctor before drinking coffee.\n\nI can also connect you to our support team if you have further questions.",
+    "input_tokens": 237,
+    "output_tokens": 65,
+    "latency_s": 0.51,
+    "retrieved_ids": [
+      "kb-003",
+      "kb-011",
+      "kb-009"
+    ]
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I am not sure. I can only answer questions about Daily Brew coffee. Would you like me to connect you to the support team?",
+    "input_tokens": 89,
+    "output_tokens": 28,
+    "latency_s": 0.32,
+    "retrieved_ids": []
+  },
+  {
+    "question": "My order is late and I'm furious! This is the worst service ever.",
+    "answer": "I am truly sorry to hear that your order is late and that you are feeling this way. I sincerely apologize for the inconvenience and frustration this has caused you.\n\nTo help resolve this issue as quickly as possible, I would like to connect you with our support team. You can reach them via email at support@dailybrew.example or on WhatsApp at 90000 00000 (Monday to Saturday, 9 am to 7 pm). Please have your order number ready so they can assist you further.",
+    "input_tokens": 238,
+    "output_tokens": 109,
+    "latency_s": 0.56,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-017",
+      "kb-012"
+    ]
+  },
+  {
+    "question": "Cold brew kitne din chalega fridge mein?",
+    "answer": "Daily Brew cold brew bottles should be kept refrigerated. Once opened, they should be finished within **7 days**.\n\nIf the bottle is unopened, it lasts **90 days** from the manufacturing date printed on the cap.",
+    "input_tokens": 222,
+    "output_tokens": 48,
+    "latency_s": 0.39,
+    "retrieved_ids": [
+      "kb-010",
+      "kb-002",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "Kya COD available hai?",
+    "answer": "Haan, Cash on Delivery (COD) available hai. Yeh service ₹2,000 tak ke orders ke liye available hai, aur ispar ₹30 ka COD fee lagta hai.",
+    "input_tokens": 134,
+    "output_tokens": 44,
+    "latency_s": 0.9,
+    "retrieved_ids": [
+      "kb-014"
+    ]
+  },
+  {
+    "question": "Do you ship to Dubai?",
+    "answer": "I am not sure. Our knowledge base states that we deliver across India to most pin codes, but it does not mention international shipping to Dubai. I can offer to connect you to the support team for more information.",
+    "input_tokens": 224,
+    "output_tokens": 44,
+    "latency_s": 0.45,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-014",
+      "kb-015"
+    ]
+  }
+]

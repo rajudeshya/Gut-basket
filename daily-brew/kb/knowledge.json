@@ -1,0 +1,88 @@
+[
+  {
+    "id": "kb-001",
+    "topic": "storage",
+    "text": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening."
+  },
+
+  {
+    "id": "kb-002",
+    "topic": "brewing",
+    "text": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain."
+  },
+  {
+    "id": "kb-003",
+    "topic": "health-safety",
+    "text": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, advise the customer to consult their doctor. Never give medical advice."
+  },
+  {
+    "id": "kb-004",
+    "topic": "orders",
+    "text": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team."
+  },
+  {
+    "id": "kb-005",
+    "topic": "caffeine",
+    "text": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg."
+  },
+  {
+    "id": "kb-006",
+    "topic": "brewing",
+    "text": "To make Daily Brew instant coffee, add 1 teaspoon (about 2 g) to 150 ml hot water (around 85°C, not boiling) and stir. For iced coffee, dissolve 1 teaspoon in 2 tablespoons of warm water, then add 150 ml cold milk and ice."
+  },
+  {
+    "id": "kb-007",
+    "topic": "brewing",
+    "text": "Grind size guide: use a coarse grind for cold brew and French press, medium for pour-over, and fine for espresso. Daily Brew coffee beans are sold whole; we can grind them for you if you choose a grind size at checkout."
+  },
+  {
+    "id": "kb-008",
+    "topic": "products",
+    "text": "Daily Brew product range and prices: Classic Cold Brew 200 ml x 6 pack ₹540 (MRP ₹600), Hazelnut Cold Brew 200 ml x 6 pack ₹570 (MRP ₹640), Arabica Coffee Beans 250 g ₹399, Instant Coffee 100 g jar ₹249."
+  },
+  {
+    "id": "kb-009",
+    "topic": "products",
+    "text": "Classic Cold Brew contains only Arabica coffee and water, with no added sugar and no preservatives. Hazelnut Cold Brew adds natural hazelnut flavour and about 6 g of sugar per bottle. All Daily Brew drinks are dairy-free and vegan."
+  },
+  {
+    "id": "kb-010",
+    "topic": "storage",
+    "text": "Unopened Daily Brew cold brew bottles last 90 days from the manufacturing date printed on the cap; keep them refrigerated. Do not freeze the bottles. Keep the instant coffee jar tightly closed and use it within 6 months of opening."
+  },
+  {
+    "id": "kb-011",
+    "topic": "caffeine",
+    "text": "Daily Brew cold brew has more caffeine than a regular cup of instant coffee because it is brewed as a concentrate-strength drink. We do not currently sell decaf products. Anyone pregnant, with a health condition, or sensitive to caffeine should check with their doctor before drinking coffee."
+  },
+  {
+    "id": "kb-012",
+    "topic": "offers",
+    "text": "Current offers: Flat 15% off on your first order with code BREW15. Free delivery on all orders above ₹499. Only one coupon code can be used per order."
+  },
+  {
+    "id": "kb-013",
+    "topic": "offers",
+    "text": "Subscribe & Save: get 10% off every month on a cold brew subscription, delivered automatically. You can pause, skip or cancel the subscription anytime from My Account, with no cancellation fee."
+  },
+  {
+    "id": "kb-014",
+    "topic": "orders",
+    "text": "Shipping charge is ₹49 for orders below ₹499. We deliver across India to most pin codes. Cash on Delivery (COD) is available for orders up to ₹2,000 with a ₹30 COD fee."
+  },
+  {
+    "id": "kb-015",
+    "topic": "orders",
+    "text": "You can cancel an order from My Orders before it is shipped and get a full refund. Once an order has shipped it cannot be cancelled, but you can refuse the delivery and the refund is processed after the package returns to us."
+  },
+  {
+    "id": "kb-016",
+    "topic": "orders",
+    "text": "If your order arrives damaged, leaking or with the wrong item, report it within 48 hours of delivery with a photo. We will send a free replacement or a full refund to the original payment method within 5–7 business days. Opened food products cannot be returned for taste reasons."
+  },
+  {
+    "id": "kb-017",
+    "topic": "support",
+    "text": "Contact Daily Brew support by email at support@dailybrew.example or on WhatsApp at 90000 00000, Monday to Saturday, 9 am to 7 pm. If a customer is upset, apologise sincerely and connect them to a support team member."
+  }
+]

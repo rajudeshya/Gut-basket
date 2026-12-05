@@ -1,0 +1,77 @@
+{
+  "id": "instant",
+  "name": "Daily Brew Instant Coffee",
+  "short_name": "Instant",
+  "tagline": "Hot or iced coffee from one spoonful.",
+  "pack": "100 g jar",
+  "size": "100 g",
+  "visual": "jar",
+  "photo": {
+    "src": "img/instant-spoon-1600.jpg",
+    "srcset": "img/instant-spoon-800.jpg 800w, img/instant-spoon-1600.jpg 1600w, img/instant-spoon-2400.jpg 2400w",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A white spoon heaped with instant coffee granules on a dark stone counter, seen from above"
+  },
+  "hero": {
+    "src": "img/product-instant-1600.jpg",
+    "srcset": "img/product-instant-800.jpg 800w, img/product-instant-1600.jpg 1600w, img/product-instant-2400.jpg 2400w",
+    "width": 2400,
+    "height": 3000,
+    "alt": "A spoonful of instant coffee granules spilling in the dark, lit from the side"
+  },
+  "price": 249,
+  "mrp": null,
+  "currency": "₹",
+  "benefits": [
+    "One teaspoon makes a cup",
+    "Works hot or iced",
+    "About 60 mg caffeine per cup"
+  ],
+  "ingredients": "Instant coffee.",
+  "how_to_serve": [
+    "Hot: add 1 teaspoon (about 2 g) to 150 ml hot water, around 85°C, not boiling, and stir.",
+    "Iced: dissolve 1 teaspoon in 2 tablespoons of warm water, then add 150 ml cold milk and ice.",
+    "Keep the jar tightly closed and use it within 6 months of opening."
+  ],
+  "faqs": [
+    {
+      "question": "How much caffeine is in one cup?",
+      "answer": "About 60 mg per cup, less than a bottle of our cold brew."
+    },
+    {
+      "question": "How do I make iced coffee with it?",
+      "answer": "Dissolve 1 teaspoon in 2 tablespoons of warm water, then add 150 ml cold milk and ice."
+    },
+    {
+      "question": "How long does an open jar last?",
+      "answer": "Keep it tightly closed and use it within 6 months of opening."
+    },
+    {
+      "question": "Is there a decaf version?",
+      "answer": "Not at the moment. We don't currently sell any decaf products."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Pooja M.",
+      "rating": 4,
+      "text": "My office go-to. The iced version with milk is lovely."
+    },
+    {
+      "name": "Nikhil T.",
+      "rating": 5,
+      "text": "Dissolves fully, no bitter aftertaste. Better than the big brands."
+    },
+    {
+      "name": "Fatima Z.",
+      "rating": 4,
+      "text": "Quick and tasty. I use two spoons for a stronger cup."
+    }
+  ],
+  "colors": {
+    "accent": "#A8322A",
+    "liquid": "#4A2A17",
+    "label": "#F6E3C8"
+  }
+}

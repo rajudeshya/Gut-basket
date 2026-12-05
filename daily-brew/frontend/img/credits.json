@@ -1,0 +1,185 @@
+{
+ "note": "Credits for the photographs in this folder (Unsplash and Pexels). The splash video credit is on credits.html.",
+ "photos": [
+  {
+   "file": "login-1600.jpg",
+   "files": [
+    "login-800.jpg",
+    "login-1600.jpg",
+    "login-2400.jpg"
+   ],
+   "id": "login",
+   "alt": "Coffee roaster with a large cooling tray of freshly roasted beans in a warm, dim roastery",
+   "by": "Zoshua Colah",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/coffee-beans-are-roasting-inside-a-large-machine-lcBt6ImTmXU",
+   "source": "Unsplash"
+  },
+  {
+   "file": "product-classic-1600.jpg",
+   "files": [
+    "product-classic-800.jpg",
+    "product-classic-1600.jpg",
+    "product-classic-2400.jpg"
+   ],
+   "id": "product-classic",
+   "alt": "A short glass of black cold brew over ice cubes on a weathered stone table against a dark background",
+   "by": "Nathan Dumlao",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/glass-of-iced-coffee-placed-on-brown-stone-_Wm6mhXO9rk",
+   "source": "Unsplash"
+  },
+  {
+   "file": "product-hazelnut-1600.jpg",
+   "files": [
+    "product-hazelnut-800.jpg",
+    "product-hazelnut-1600.jpg",
+    "product-hazelnut-2400.jpg"
+   ],
+   "id": "product-hazelnut",
+   "alt": "A tall double-walled glass of milky iced coffee with swirls of milk, on a dark counter beside warm wood",
+   "by": "pariwat pannium",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/a-glass-of-iced-coffee-sitting-on-a-counter-y2Dfk2Kt89o",
+   "source": "Unsplash"
+  },
+  {
+   "file": "product-beans-1600.jpg",
+   "files": [
+    "product-beans-800.jpg",
+    "product-beans-1600.jpg",
+    "product-beans-2400.jpg"
+   ],
+   "id": "product-beans",
+   "alt": "A close, full frame of dark roasted whole coffee beans",
+   "by": "Alex Padurariu",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/photograph-of-roasted-coffee-beans-mqyMjCTWJyQ",
+   "source": "Unsplash"
+  },
+  {
+   "file": "product-instant-1600.jpg",
+   "files": [
+    "product-instant-800.jpg",
+    "product-instant-1600.jpg",
+    "product-instant-2400.jpg"
+   ],
+   "id": "product-instant",
+   "alt": "A spoonful of instant coffee granules spilling in the dark, lit from the side",
+   "by": "Hsu-Han",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/spoonful-of-brown-powder-falling-onto-a-dark-surface-xJuSFSxf4Qk",
+   "source": "Unsplash"
+  },
+  {
+   "file": "serve-iced-1600.jpg",
+   "files": [
+    "serve-iced-800.jpg",
+    "serve-iced-1600.jpg",
+    "serve-iced-2400.jpg"
+   ],
+   "id": "serve-iced",
+   "alt": "Cold brew coffee with ice in a glass mug jar on a wooden table in low window light",
+   "by": "Nadia Valko",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/cold-brew-coffee-in-a-mason-jar-with-ice-WCmMU38zg1c",
+   "source": "Unsplash"
+  },
+  {
+   "file": "step-cherries-1600.jpg",
+   "files": [
+    "step-cherries-800.jpg",
+    "step-cherries-1600.jpg",
+    "step-cherries-2400.jpg"
+   ],
+   "id": "step-cherries",
+   "alt": "Weathered hands sorting a tray full of ripe red coffee cherries",
+   "by": "LIVESTART STIVEN",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/hands-harvesting-ripe-red-coffee-cherries-ktooMlqG28c",
+   "source": "Unsplash"
+  },
+  {
+   "file": "step-steep-1600.jpg",
+   "files": [
+    "step-steep-800.jpg",
+    "step-steep-1600.jpg",
+    "step-steep-2400.jpg"
+   ],
+   "id": "step-steep",
+   "alt": "A wooden cold brew drip tower and a coffee grinder on a cafe counter in warm light",
+   "by": "James Lo",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/cold-brew-coffee-maker-and-grinder-in-cafe-TTLCh9ZWytA",
+   "source": "Unsplash"
+  },
+  {
+   "file": "step-bottled-1600.jpg",
+   "files": [
+    "step-bottled-800.jpg",
+    "step-bottled-1600.jpg",
+    "step-bottled-2400.jpg"
+   ],
+   "id": "step-bottled",
+   "alt": "A bottle of dark cold brew concentrate with a plain handwritten \"Cold Brew\" label on a wooden tray, in warm light",
+   "by": "wenbin sia",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/cold-brew-concentrate-bottle-on-a-wooden-tray-O5YTxriiPeQ",
+   "source": "Unsplash"
+  },
+  {
+   "file": "brew-kettle-1600.jpg",
+   "files": [
+    "brew-kettle-800.jpg",
+    "brew-kettle-1600.jpg",
+    "brew-kettle-2400.jpg"
+   ],
+   "id": "brew-kettle",
+   "alt": "A black gooseneck pour-over kettle on a wooden table, lit by a warm side light",
+   "by": "Lawrence Aritao",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/FnsARzyfKHU",
+   "source": "Unsplash"
+  },
+  {
+   "file": "instant-spoon-1600.jpg",
+   "files": [
+    "instant-spoon-800.jpg",
+    "instant-spoon-1600.jpg",
+    "instant-spoon-2400.jpg"
+   ],
+   "id": "instant-spoon",
+   "alt": "A white spoon heaped with instant coffee granules on a dark stone counter, seen from above",
+   "by": "Marta Nogueira",
+   "licence": "Pexels License",
+   "licenceUrl": "https://www.pexels.com/license/",
+   "page": "https://www.pexels.com/photo/one-spoonful-of-instant-granulated-coffee-isolated-on-a-dark-kitchen-counter-top-view-flat-lay-with-vertical-orientation-17225298/",
+   "source": "Pexels"
+  },
+  {
+   "file": "statement-beans-1600.jpg",
+   "files": [
+    "statement-beans-800.jpg",
+    "statement-beans-1600.jpg",
+    "statement-beans-2400.jpg"
+   ],
+   "id": "statement-beans",
+   "alt": "Close-up of glossy medium-dark roasted coffee beans",
+   "by": "Indra Projects",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/roasted-coffee-beans-are-displayed-up-close-H80RH1Hhvu8",
+   "source": "Unsplash"
+  }
+ ]
+}

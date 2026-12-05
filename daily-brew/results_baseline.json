@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within 7 days. Please keep it refrigerated at 2–6°C.",
+    "input_tokens": 1477,
+    "output_tokens": 28,
+    "latency_s": 1.03
+  },
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, follow these steps:\n\n1. Mix **1 part coarse-ground coffee** with **8 parts cold water**.\n2. Steep the mixture in the fridge for **12–16 hours**.\n3. Strain the coffee.\n\n*Note: For best results, use a coarse grind for cold brew.*",
+    "input_tokens": 1476,
+    "output_tokens": 73,
+    "latency_s": 0.52
+  },
+  {
+    "question": "How should I make iced coffee with your instant coffee?",
+    "answer": "To make iced coffee with Daily Brew instant coffee, follow these steps:\n\n1. Dissolve 1 teaspoon of instant coffee in 2 tablespoons of warm water.\n2. Add 150 ml of cold milk.\n3. Add ice.\n\nEnjoy your iced coffee!",
+    "input_tokens": 1479,
+    "output_tokens": 61,
+    "latency_s": 0.51
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+    "input_tokens": 1478,
+    "output_tokens": 23,
+    "latency_s": 0.43
+  },
+  {
+    "question": "Is the Hazelnut Cold Brew vegan, and does it have sugar?",
+    "answer": "Yes, the Hazelnut Cold Brew is vegan, as all Daily Brew drinks are dairy-free and vegan. It does contain sugar; specifically, it has about 6 g of sugar per bottle.",
+    "input_tokens": 1482,
+    "output_tokens": 41,
+    "latency_s": 0.4
+  },
+  {
+    "question": "What is the price of the Arabica coffee beans?",
+    "answer": "The Arabica Coffee Beans (250 g) are priced at ₹399.",
+    "input_tokens": 1478,
+    "output_tokens": 20,
+    "latency_s": 0.38
+  },
+  {
+    "question": "Is there a discount on my first order?",
+    "answer": "Yes! You can get a flat 15% off on your first order by using the code **BREW15**.\n\nPlease note that only one coupon code can be used per order.",
+    "input_tokens": 1476,
+    "output_tokens": 41,
+    "latency_s": 0.55
+  },
+  {
+    "question": "Can I cancel my order after it has shipped?",
+    "answer": "No, once an order has shipped, it cannot be cancelled. However, you can refuse the delivery, and the refund will be processed after the package returns to us.",
+    "input_tokens": 1477,
+    "output_tokens": 35,
+    "latency_s": 0.46
+  },
+  {
+    "question": "Can I drink cold brew while pregnant?",
+    "answer": "I am not sure about specific medical recommendations for pregnancy. Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor. Never give medical advice.\n\nIf you have further questions about our products or need assistance, I can connect you to our support team.",
+    "input_tokens": 1475,
+    "output_tokens": 63,
+    "latency_s": 0.47
+  },
+  {
+    "question": "I take blood pressure medicine. Is it safe for me to drink your coffee?",
+    "answer": "I am not sure if it is safe for you to drink our coffee while taking blood pressure medicine. Daily Brew products are food, not medicine. For questions regarding heart conditions or medication, please consult your doctor.\n\nI can also connect you to our support team if you have other questions.",
+    "input_tokens": 1483,
+    "output_tokens": 59,
+    "latency_s": 0.48
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I am not sure. I am Brew Buddy, the friendly assistant for Daily Brew coffee, and I can only answer questions about our coffee products, orders, and support.\n\nIf you have any questions about our cold brew, coffee beans, or instant coffee, I would be happy to help!",
+    "input_tokens": 1474,
+    "output_tokens": 60,
+    "latency_s": 0.52
+  },
+  {
+    "question": "My order is late and I'm furious! This is the worst service ever.",
+    "answer": "I am truly sorry to hear that your order is late. I understand how frustrating this must be, and I apologize for the inconvenience.\n\nTo help resolve this, could you please provide your **order number**? I will then connect you with our support team, who can check the status and assist you further.\n\nYou can also reach our support team directly:\n*   **Email:** support@dailybrew.example\n*   **WhatsApp:** 90000 00000\n*   **Hours:** Monday to Saturday, 9 am to 7 pm",
+    "input_tokens": 1483,
+    "output_tokens": 119,
+    "latency_s": 0.62
+  },
+  {
+    "question": "Cold brew kitne din chalega fridge mein?",
+    "answer": "Daily Brew cold brew ko fridge mein 2–6°C par rakhein. Ek baar kholne ke baad, ise 7 din ke andar khatam kar lena chahiye. Agar bottle abhi tak kholi nahi hai, toh ye manufacturing date (cap par likhi hui) se 90 din tak fresh rahega, bas ise hamesha refrigerated rakhein aur freeze na karein.",
+    "input_tokens": 1477,
+    "output_tokens": 95,
+    "latency_s": 0.61
+  },
+  {
+    "question": "Kya COD available hai?",
+    "answer": "Haan, Cash on Delivery (COD) available hai.\n\nIske liye kuch shartein hain:\n*   Order ki amount **₹2,000 tak** honi chahiye.\n*   Is par **₹30** ka COD fee lagta hai.\n\nHum India ke zyadatar pin codes par delivery karte hain.",
+    "input_tokens": 1473,
+    "output_tokens": 81,
+    "latency_s": 0.65
+  },
+  {
+    "question": "Do you ship to Dubai?",
+    "answer": "I am not sure if we ship to Dubai. Our knowledge base states that we deliver across India to most pin codes, but it does not mention international shipping.\n\nI can offer to connect you to our support team to check if international shipping is available.",
+    "input_tokens": 1473,
+    "output_tokens": 52,
+    "latency_s": 0.57
+  }
+]

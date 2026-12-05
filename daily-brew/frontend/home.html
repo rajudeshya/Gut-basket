@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Brew: cold brew coffee, delivered across India</title>
+  <meta name="description" content="Cold brew in 200 ml bottles, whole Arabica beans and instant coffee from Daily Brew, shipped in 1–2 business days anywhere in India.">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <meta property="og:title" content="Daily Brew: cold brew coffee, delivered across India">
+  <meta property="og:description" content="Arabica and water, steeped cold for hours. Six 200 ml bottles for ₹540.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/product-classic-1600.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#17110d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <!-- Scroll entrances only for visitors who have not asked for less motion (motion.js) -->
+  <script src="motion-start.js"></script>
+  <script>
+    // Intro splash, step 0: decide BEFORE the first paint, so the hero never flashes.
+    // The intro plays only with motion allowed, no data saver, and once per browser session.
+    // intro.js runs it. If intro.js never starts, the timer below lifts everything after 3 seconds.
+    (function () {
+      var root = document.documentElement;
+      var saveData = navigator.connection && navigator.connection.saveData;
+      var seen = false;
+      try { seen = sessionStorage.getItem("dailybrew.introSeen") === "yes"; } catch (e) {}
+      if (root.classList.contains("js-motion") && !saveData && !seen) {
+        root.classList.add("is-intro");
+        setTimeout(function () {
+          if (!window.introStarted) root.classList.remove("is-intro", "is-intro-reveal", "is-intro-text");
+        }, 3000);
+      }
+    })();
+  </script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#home-main">Skip to content</a>
+
+  <header class="site-header site-header--over">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="home.html" aria-label="Daily Brew, home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="11.5" stroke-width="2"/><circle cx="14" cy="14" r="6.5" stroke-width="1.2"/></svg>
+        <span class="brand__name">Daily Brew</span>
+      </a>
+      <nav class="switcher" id="site-nav" aria-label="Main">
+        <a href="./?product=classic">Classic</a>
+        <a href="./?product=hazelnut">Hazelnut</a>
+        <a href="./?product=beans">Beans</a>
+        <a href="./?product=instant">Instant</a>
+        <a href="#brew">Brewing</a>
+        <a id="nav-offers" href="#offers" hidden>Offers</a>
+        <a class="switcher__signin" href="login.html">Sign in</a>
+      </nav>
+      <!-- Same account link and cart button as the product page (script.js and cart.js) -->
+      <div class="account">
+        <span id="account-greeting" class="account__greeting"></span>
+        <a id="account-link" class="account__link" href="login.html">Sign in</a>
+        <button id="cart-open" class="cart-pill" type="button" aria-haspopup="dialog">Cart <span id="cart-count" class="cart-pill__count">0</span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle__open">Menu</span><span class="menu-toggle__close">Close</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home-main">
+
+    <!-- 1. Hero: one full-screen section with the pour video behind the words.
+         intro.js plays the first-visit splash over it (see home.css, "Intro") -->
+    <section class="hero" data-hero aria-labelledby="hero-title">
+      <div class="hero__media">
+        <!-- The pour plays once and holds on the full glass (no loop). -->
+        <video class="hero__video" autoplay muted playsinline preload="auto" poster="media/splash-poster-1920.jpg" aria-hidden="true">
+          <source media="(min-width: 1281px)" src="media/splash-1920.mp4" type="video/mp4">
+          <source src="media/splash-1280.mp4" type="video/mp4">
+        </video>
+        <script>
+          // Data saver or reduced motion: no video at all, the poster stands in.
+          // Small screens get the smaller poster. This runs right here so the file never starts loading.
+          (function () {
+            var video = document.currentScript.previousElementSibling;
+            var saveData = navigator.connection && navigator.connection.saveData;
+            var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (window.innerWidth <= 960) video.poster = "media/splash-poster-960.jpg";
+            if (saveData || calm) {
+              video.removeAttribute("autoplay");
+              video.preload = "none";
+              video.querySelectorAll("source").forEach(function (s) { s.remove(); });
+            }
+          })();
+        </script>
+        <span class="hero__tint" aria-hidden="true"></span>
+        <span class="hero__scrim" aria-hidden="true"></span>
+      </div>
+
+      <!-- Intro splash mark: only visible while html.is-intro (home.css) -->
+      <div class="intro" aria-hidden="true">
+        <svg class="intro__mark" viewBox="0 0 28 28" focusable="false"><circle class="intro__c1" cx="14" cy="14" r="11.5" stroke-width="1"/><circle class="intro__c2" cx="14" cy="14" r="6.5" stroke-width="0.7"/></svg>
+        <span class="intro__name">Daily Brew</span>
+      </div>
+
+      <div class="wrap hero__inner">
+        <!-- Welcome line: the words change when someone is signed in (home.js) -->
+        <div class="hero__welcome" data-reveal style="--i: 0">
+          <p><span id="welcome-title" class="hero__welcome-title">Welcome to Daily Brew.</span>
+             <span id="welcome-text">Sign in to keep your cart on this browser.</span></p>
+          <a id="welcome-link" class="hero__welcome-link" href="login.html">Sign in</a>
+        </div>
+
+        <div class="hero__copy">
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__line" data-reveal="words">Steeped cold.</span>
+            <span class="hero__line hero__line--italic" data-reveal="words" style="--i: 4">Poured slow.</span>
+          </h1>
+          <p class="hero__lead" data-reveal style="--i: 5">Cold brew coffee, delivered across India.</p>
+          <div class="btn-row" data-reveal style="--i: 6">
+            <a class="btn btn--light" href="./?product=classic"><span class="btn__label" data-label="Shop cold brew">Shop cold brew</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a class="btn btn--ghost-light" href="#range"><span class="btn__label" data-label="See the range">See the range</span></a>
+          </div>
+        </div>
+
+        <dl class="hero__facts">
+          <div><dt>₹540</dt><dd>for six 200 ml bottles</dd></div>
+          <div><dt>150 mg</dt><dd>caffeine in a bottle</dd></div>
+          <div><dt>1–2 days</dt><dd>to ship anywhere in India</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. The statement -->
+    <section class="statement" aria-label="What is in a Daily Brew bottle">
+      <div class="wrap">
+        <p class="statement__text display" data-reveal>Arabica and water.
+          <img class="statement__photo" src="img/statement-beans-800.jpg"
+               srcset="img/statement-beans-800.jpg 800w, img/statement-beans-1600.jpg 1600w, img/statement-beans-2400.jpg 2400w"
+               sizes="16rem" width="2400" height="1600" loading="lazy" decoding="async"
+               alt="Close-up of glossy medium-dark roasted coffee beans">
+          <em>Nothing else.</em></p>
+      </div>
+    </section>
+
+    <!-- 3. The range: numbered rows beside one big sticky photo. Rows and photos are built from data/*.json by home.js -->
+    <section id="range" class="range" aria-labelledby="range-title">
+      <div class="wrap">
+        <div class="range__head">
+          <h2 id="range-title" class="section-title" data-reveal="words">The Daily Brew range</h2>
+          <p class="lead" data-reveal style="--i: 2">Two cold brews in six-packs, whole Arabica beans and a jar of instant. Every price includes tax.</p>
+        </div>
+
+        <div class="range__grid">
+          <ul id="recommended-list" class="range__list"></ul>
+          <div class="range__preview" aria-hidden="true">
+            <div id="range-preview" class="range__stage"></div>
+          </div>
+        </div>
+        <p id="home-status" class="home-status" role="status"></p>
+      </div>
+    </section>
+
+    <!-- 4. The offer: a printed ticket, filled from data/offer.json and shown only between its dates (home.js) -->
+    <section id="offers" class="offer-band section--roast" aria-labelledby="offer-title" hidden>
+      <div class="wrap offer-band__grid">
+        <div class="offer-band__text">
+          <span class="label offer-band__label">First order</span>
+          <h2 id="offer-title" class="offer-band__title"></h2>
+          <p id="offer-note" class="offer-band__note"></p>
+        </div>
+        <div class="ticket">
+          <div class="ticket__main">
+            <p class="ticket__label">Use code</p>
+            <p id="offer-code" class="ticket__code"></p>
+          </div>
+          <div class="ticket__stub">
+            <button id="copy-code" class="ticket__copy" type="button">Copy code</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How cold brew is made: the section holds while three steps change (motion.js).
+         Without script, or on a phone, the steps are a plain list. -->
+    <section class="chapters" aria-labelledby="chapters-title" data-chapters>
+      <div class="chapters__pin">
+        <div class="wrap chapters__grid">
+          <div class="chapters__text">
+            <span class="label">How Classic is made</span>
+            <h2 id="chapters-title" class="section-title">Cold brew in three steps</h2>
+            <ol class="chapters__steps">
+              <li class="chapter is-active">
+                <span class="chapter__num" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="chapter__title">Arabica coffee and water</h3>
+                  <p class="chapter__body">That is the whole recipe for Classic: no added sugar and no preservatives.</p>
+                </div>
+              </li>
+              <li class="chapter">
+                <span class="chapter__num" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="chapter__title">Steeped cold for hours</h3>
+                  <p class="chapter__body">Cold water takes the coffee out slowly, so the brew stays smooth and low on bitterness.</p>
+                </div>
+              </li>
+              <li class="chapter">
+                <span class="chapter__num" aria-hidden="true">03</span>
+                <div>
+                  <h3 class="chapter__title">Bottled and kept cold</h3>
+                  <p class="chapter__body">200 ml bottles that last 90 days unopened at 2–6°C. Once opened, finish one within 7 days.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="chapters__progress" aria-hidden="true"><span></span></div>
+          </div>
+
+          <div class="chapters__frames">
+            <figure class="chapters__frame is-active">
+              <img src="img/step-cherries-800.jpg" srcset="img/step-cherries-800.jpg 800w, img/step-cherries-1600.jpg 1600w, img/step-cherries-2400.jpg 2400w"
+                   sizes="(min-width: 960px) 36rem, 34vw" width="2400" height="3600" loading="lazy" decoding="async"
+                   alt="Weathered hands sorting a tray full of ripe red coffee cherries">
+            </figure>
+            <figure class="chapters__frame">
+              <img src="img/step-steep-800.jpg" srcset="img/step-steep-800.jpg 800w, img/step-steep-1600.jpg 1600w, img/step-steep-2400.jpg 2400w"
+                   sizes="(min-width: 960px) 36rem, 34vw" width="2400" height="3600" loading="lazy" decoding="async"
+                   alt="A wooden cold brew drip tower and a coffee grinder on a cafe counter in warm light">
+            </figure>
+            <figure class="chapters__frame">
+              <img src="img/step-bottled-800.jpg" srcset="img/step-bottled-800.jpg 800w, img/step-bottled-1600.jpg 1600w, img/step-bottled-2400.jpg 2400w"
+                   sizes="(min-width: 960px) 36rem, 34vw" width="2400" height="3600" loading="lazy" decoding="async"
+                   alt="An unlabelled amber glass bottle with a round stopper on a wooden table in low light">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Brew at home: the ratio set huge, the kettle, the grind guide and the instant recipe -->
+    <section id="brew" class="brew" aria-labelledby="brew-title">
+      <div class="wrap">
+        <div class="brew__top">
+          <div class="brew__intro">
+            <span class="label">Arabica beans, 250 g for ₹399</span>
+            <h2 id="brew-title" class="section-title" data-reveal="words">Make your own cold brew at home</h2>
+            <p class="brew__big" data-reveal aria-hidden="true">1<span>:</span>8</p>
+            <p class="brew__ratio-text" data-reveal style="--i: 1">
+              One part coarse-ground coffee to eight parts cold water.
+              Steep it in the fridge for 12–16 hours, then strain and pour over ice.
+            </p>
+          </div>
+          <figure class="brew__photo" data-reveal="photo" data-parallax>
+            <img src="img/brew-kettle-1600.jpg" srcset="img/brew-kettle-800.jpg 800w, img/brew-kettle-1600.jpg 1600w, img/brew-kettle-2400.jpg 2400w"
+                 sizes="(min-width: 860px) 72vw, 150vw" width="2400" height="1602" loading="lazy" decoding="async"
+                 alt="A black gooseneck pour-over kettle on a wooden table, lit by a warm side light">
+          </figure>
+        </div>
+
+        <div class="brew__bottom">
+          <div class="brew__guide">
+            <h3 class="brew__subtitle">Which grind for which brew</h3>
+            <dl class="grind">
+              <div><dt>Cold brew and French press</dt><dd>Coarse</dd></div>
+              <div><dt>Pour-over</dt><dd>Medium</dd></div>
+              <div><dt>Espresso</dt><dd>Fine</dd></div>
+            </dl>
+            <a class="btn btn--secondary" href="./?product=beans"><span class="btn__label" data-label="Shop Arabica beans">Shop Arabica beans</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+
+          <div class="brew__instant">
+            <figure class="brew__instant-photo">
+              <img src="img/instant-spoon-800.jpg" srcset="img/instant-spoon-800.jpg 800w, img/instant-spoon-1600.jpg 1600w"
+                   sizes="14rem" width="2400" height="1800" loading="lazy" decoding="async"
+                   alt="Instant coffee granules in a glass jar with a spoon resting in them">
+            </figure>
+            <div>
+              <h3 class="brew__subtitle">Iced coffee from one spoon of Instant</h3>
+              <p>Dissolve 1 teaspoon in 2 tablespoons of warm water, then add 150 ml cold milk and ice.
+                <a class="link" href="./?product=instant">See the instant jar</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Delivery and payment, from the knowledge base (kb-004, kb-012, kb-014, kb-016) -->
+    <section class="promises" aria-labelledby="promises-title">
+      <div class="wrap">
+        <h2 id="promises-title" class="label promises__title" data-reveal>Delivery and payment</h2>
+        <ul class="promises__list">
+          <li data-reveal style="--i: 0"><strong>₹499</strong><span>Free delivery on orders above ₹499; ₹49 below that.</span></li>
+          <li data-reveal style="--i: 1"><strong>₹2,000</strong><span>Cash on Delivery for orders up to ₹2,000, with a ₹30 fee.</span></li>
+          <li data-reveal style="--i: 2"><strong>1–2 days</strong><span>Orders ship in 1–2 business days and arrive in 3–7, depending on your pin code.</span></li>
+          <li data-reveal style="--i: 3"><strong>48 hours</strong><span>to report a damaged or wrong item with a photo, for a free replacement or a full refund.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- The cart: the same panel as on the product page, run by cart.js -->
+  <dialog id="cart" class="cart" aria-labelledby="cart-title">
+    <div class="cart__head">
+      <h2 id="cart-title" class="cart__title">Your cart</h2>
+      <button id="cart-close" class="cart__close" type="button" aria-label="Close cart">×</button>
+    </div>
+
+    <p id="cart-message" class="cart__message" role="status"></p>
+
+    <div id="cart-empty" class="cart__empty">
+      <p>Your cart is empty.</p>
+      <button id="cart-keep-shopping" class="btn btn--secondary" type="button">Keep shopping</button>
+    </div>
+
+    <ul id="cart-items" class="cart__items"></ul>
+
+    <div id="cart-summary" class="cart__summary" hidden>
+      <form id="coupon-form" class="coupon" novalidate>
+        <label for="coupon-code" class="visually-hidden">Coupon code</label>
+        <input id="coupon-code" class="field coupon__input" type="text" placeholder="Coupon code"
+               autocomplete="off" aria-describedby="coupon-status">
+        <button class="coupon__apply" type="submit">Apply</button>
+      </form>
+      <p id="coupon-status" class="coupon__status" role="status"></p>
+
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="cart-subtotal"></dd></div>
+        <div id="cart-discount-row" hidden><dt id="cart-discount-label">Coupon</dt><dd id="cart-discount"></dd></div>
+        <div><dt>Delivery</dt><dd id="cart-delivery"></dd></div>
+        <div class="totals__total"><dt>Total</dt><dd id="cart-total"></dd></div>
+      </dl>
+      <p id="cart-delivery-hint" class="cart__hint"></p>
+
+      <button id="place-order" class="btn btn--wide" type="button">Place order</button>
+      <p class="cart__note">Demo checkout: no payment is taken and nothing ships.</p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__close">
+        <div>
+          <h2>Six bottles of Classic for ₹540</h2>
+          <p>Free delivery above ₹499, and Cash on Delivery up to ₹2,000.</p>
+        </div>
+        <a class="btn btn--light" href="./?product=classic"><span class="btn__label" data-label="Shop cold brew">Shop cold brew</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+
+      <div class="footer__cols">
+        <div>
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="./?product=classic">Classic Cold Brew</a></li>
+            <li><a href="./?product=hazelnut">Hazelnut Cold Brew</a></li>
+            <li><a href="./?product=beans">Arabica Coffee Beans</a></li>
+            <li><a href="./?product=instant">Instant Coffee</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Questions about an order</h3>
+          <ul>
+            <li><a href="mailto:support@dailybrew.example">support@dailybrew.example</a></li>
+            <li><p>WhatsApp 90000 00000</p></li>
+            <li><p class="footer__muted">Mon to Sat, 9 AM to 7 PM</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Account</h3>
+          <ul>
+            <li><a href="login.html">Sign in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer__name" aria-hidden="true">Daily Brew</p>
+
+      <div class="footer__legal">
+        <span>© 2026 Daily Brew</span>
+        <span>Demo shop: no payment is taken and nothing ships.</span>
+        <a href="credits.html">Photograph credits</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script src="script.js"></script>
+  <script src="home.js"></script>
+  <script src="intro.js"></script>
+  <!-- motion.js last: it splits the headline words and starts the scroll reveals -->
+  <script src="motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Brew</title>
+  <meta name="description" content="Daily Brew cold brew, Arabica beans and instant coffee: prices, ingredients, how to serve and answers to common questions.">
+  <meta property="og:title" content="Daily Brew cold brew and coffee">
+  <meta property="og:description" content="Arabica and water, steeped slow. Delivered across India.">
+  <meta property="og:type" content="product">
+  <meta property="og:image" content="img/product-classic-1600.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F2ECE3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="product.css">
+  <script src="motion-start.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#product">Skip to product</a>
+
+  <!-- Offer ribbon: hidden until script.js checks today's date against data/offer.json -->
+  <aside id="offer-banner" class="offer" aria-label="Offer" hidden>
+    <p class="offer__text">
+      <span id="offer-text"></span>
+      with code <strong id="offer-code" class="offer__code"></strong>
+    </p>
+    <p id="offer-note" class="offer__note"></p>
+  </aside>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="home.html" aria-label="Daily Brew, home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <circle cx="14" cy="14" r="11.5" stroke-width="2"/><circle cx="14" cy="14" r="6.5" stroke-width="1.2"/>
+        </svg>
+        <span class="brand__name">Daily Brew</span>
+      </a>
+      <nav class="switcher" id="site-nav" aria-label="Choose a product">
+        <a href="?product=classic" data-product="classic">Classic</a>
+        <a href="?product=hazelnut" data-product="hazelnut">Hazelnut</a>
+        <a href="?product=beans" data-product="beans">Beans</a>
+        <a href="?product=instant" data-product="instant">Instant</a>
+        <a class="switcher__signin" href="login.html">Sign in</a>
+      </nav>
+      <!-- "Sign in", or "Hi, name" + "Sign out" once someone has signed in (script.js),
+           and the cart button with how many items are in it (cart.js) -->
+      <div class="account">
+        <span id="account-greeting" class="account__greeting"></span>
+        <a id="account-link" class="account__link" href="login.html">Sign in</a>
+        <button id="cart-open" class="cart-pill" type="button" aria-haspopup="dialog">
+          Cart <span id="cart-count" class="cart-pill__count">0</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle__open">Menu</span><span class="menu-toggle__close">Close</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- The cart: a panel that slides in from the right. Filled in by cart.js. -->
+  <dialog id="cart" class="cart" aria-labelledby="cart-title">
+    <div class="cart__head">
+      <h2 id="cart-title" class="cart__title">Your cart</h2>
+      <button id="cart-close" class="cart__close" type="button" aria-label="Close cart">×</button>
+    </div>
+
+    <p id="cart-message" class="cart__message" role="status"></p>
+
+    <div id="cart-empty" class="cart__empty">
+      <p>Your cart is empty.</p>
+      <button id="cart-keep-shopping" class="btn btn--secondary" type="button">Keep shopping</button>
+    </div>
+
+    <ul id="cart-items" class="cart__items"></ul>
+
+    <div id="cart-summary" class="cart__summary" hidden>
+      <form id="coupon-form" class="coupon" novalidate>
+        <label for="coupon-code" class="visually-hidden">Coupon code</label>
+        <input id="coupon-code" class="field coupon__input" type="text" placeholder="Coupon code"
+               autocomplete="off" aria-describedby="coupon-status">
+        <button class="coupon__apply" type="submit">Apply</button>
+      </form>
+      <p id="coupon-status" class="coupon__status" role="status"></p>
+
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="cart-subtotal"></dd></div>
+        <div id="cart-discount-row" hidden><dt id="cart-discount-label">Coupon</dt><dd id="cart-discount"></dd></div>
+        <div><dt>Delivery</dt><dd id="cart-delivery"></dd></div>
+        <div class="totals__total"><dt>Total</dt><dd id="cart-total"></dd></div>
+      </dl>
+      <p id="cart-delivery-hint" class="cart__hint"></p>
+
+      <button id="place-order" class="btn btn--wide" type="button">Place order</button>
+      <p class="cart__note">Demo checkout: no payment is taken and nothing ships.</p>
+    </div>
+  </dialog>
+
+  <!-- Every product detail below is filled in by script.js from data/<product>.json -->
+  <main id="product" class="product" aria-busy="true">
+
+    <!-- HERO: a large photo on the left, the buying column on the right -->
+    <section class="product-hero" aria-label="Product">
+      <div class="product-hero__media">
+        <!-- src, srcset, width, height and alt are filled in by script.js from "hero" in the JSON -->
+        <img id="product-hero-img" class="product-hero__img" src="img/product-classic-1600.jpg" width="2400" height="3000"
+             sizes="(min-width: 860px) 59vw, 100vw" alt="" decoding="async" fetchpriority="high">
+      </div>
+
+      <div class="product-hero__info">
+        <p id="product-pack" class="label" data-reveal style="--i: 0"></p>
+        <h1 id="product-name" class="product__name" data-reveal style="--i: 1"></h1>
+        <p id="product-tagline" class="product__tagline" data-reveal style="--i: 2"></p>
+
+        <div class="buy" data-reveal style="--i: 3">
+          <div class="price">
+            <span id="product-price" class="price__now"></span>
+            <s id="product-mrp" class="price__mrp"></s>
+            <span id="product-discount" class="price__discount"></span>
+          </div>
+          <p class="price__tax">Inclusive of all taxes. Free delivery above ₹499.</p>
+          <button id="add-to-cart" class="btn btn--wide" type="button">
+            <span class="btn__label" data-label="Add to cart">Add to cart</span>
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </button>
+          <p id="cart-status" class="cart-status" role="status"></p>
+        </div>
+
+        <section class="benefits-block" aria-labelledby="benefits-title" data-reveal style="--i: 4">
+          <h2 id="benefits-title" class="visually-hidden">Why you'll like it</h2>
+          <ul id="product-benefits" class="benefits"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- WHAT'S INSIDE: the ingredients as one big sentence -->
+    <section class="inside section section--roast" aria-labelledby="ingredients-title">
+      <div class="wrap">
+        <h2 id="ingredients-title" class="label">What's inside</h2>
+        <p id="product-ingredients" class="inside__list" data-reveal></p>
+      </div>
+    </section>
+
+    <!-- HOW TO SERVE: photo beside three numbered steps -->
+    <section class="serve section" aria-labelledby="serve-title">
+      <div class="wrap grid serve__grid">
+        <figure class="serve__photo" data-reveal="photo" data-parallax>
+          <!-- src, srcset and alt come from "photo" in the product's JSON -->
+          <img id="product-photo" src="img/serve-iced-1600.jpg" width="2400" height="3600"
+               sizes="(min-width: 860px) 60vw, 100vw" alt="" loading="lazy" decoding="async">
+        </figure>
+
+        <div class="serve__text">
+          <h2 id="serve-title" class="section-title" data-reveal="words">How to serve</h2>
+          <ol id="product-serve" class="steps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="faq section section--oat" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title" class="section-title" data-reveal="words">Questions</h2>
+        <dl id="product-faqs" class="faq__list"></dl>
+      </div>
+    </section>
+
+    <!-- REVIEWS: the first one large, the rest in a row below -->
+    <section class="reviews section" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="reviews__head">
+          <h2 id="reviews-title" class="section-title" data-reveal="words">Reviews</h2>
+          <p id="reviews-summary" class="reviews__summary label"></p>
+        </div>
+        <ul id="product-reviews" class="reviews__list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <p id="load-error" class="load-error" role="alert" hidden></p>
+
+  <footer class="site-footer"><div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <h2 class="visually-hidden">Daily Brew</h2>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="?product=classic">Classic Cold Brew</a></li>
+          <li><a href="?product=hazelnut">Hazelnut Cold Brew</a></li>
+          <li><a href="?product=beans">Arabica Coffee Beans</a></li>
+          <li><a href="?product=instant">Instant Coffee</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Questions about an order</h3>
+        <ul>
+          <li><a href="mailto:support@dailybrew.example">support@dailybrew.example</a></li>
+          <li><p>WhatsApp 90000 00000</p></li>
+          <li><p class="footer__muted">Mon to Sat, 9 AM to 7 PM</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>More</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="home.html#brew">Brewing at home</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__name" aria-hidden="true">Daily Brew</p>
+
+    <div class="footer__legal">
+      <span>© 2026 Daily Brew</span>
+      <span>Demo shop: no payment is taken and nothing ships.</span>
+      <a href="credits.html">Photograph credits</a>
+    </div>
+  </div></footer>
+
+  <!-- Brew Buddy chat (chat.js). It talks to backend/server.py, which keeps the API key. -->
+  <button id="chat-open" class="chat-launcher" type="button" aria-controls="chat">Ask Brew Buddy</button>
+  <section id="chat" class="chat" aria-labelledby="chat-title" hidden>
+    <div class="chat__head">
+      <div>
+        <h2 id="chat-title" class="chat__title">Brew Buddy</h2>
+        <p class="chat__sub">Answers from Daily Brew's help notes</p>
+      </div>
+      <button id="chat-close" class="chat__close" type="button" aria-label="Close chat">×</button>
+    </div>
+    <ol id="chat-log" class="chat__log" aria-live="polite"></ol>
+    <div id="chat-suggestions" class="chat__suggestions">
+      <button class="chat__chip" type="button">How long does cold brew last after opening?</button>
+      <button class="chat__chip" type="button">Is there a discount on my first order?</button>
+      <button class="chat__chip" type="button">Kya COD available hai?</button>
+    </div>
+    <form id="chat-form" class="chat__form">
+      <label for="chat-input" class="visually-hidden">Your question</label>
+      <input id="chat-input" class="field chat__input" type="text" maxlength="500"
+             placeholder="Ask about coffee, orders, offers…" autocomplete="off">
+      <button class="chat__send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="cart.js"></script>
+  <script src="script.js"></script>
+  <script src="chat.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>

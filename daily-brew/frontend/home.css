@@ -1,0 +1,714 @@
+/* home.css: the home page (home.html). Shared tokens, buttons, header and footer live in style.css.
+   Order: 1 Hero and intro, 2 Statement, 3 Range, 4 Offer ticket, 5 Three steps, 6 Brew at home, 7 Promises.
+   Rules of the system: square edges, hairlines instead of boxes, no shadows, no gradients
+   except the dark scrims that keep words readable over the video. */
+
+.home { --rule: rgba(30, 23, 18, 0.18); }   /* hairline that shows on paper */
+
+
+/* ========== 1. Hero and intro ========== */
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--on-roast);
+  background: var(--roast);
+}
+
+/* The picture layer: video, a warm tint, a dark scrim. It is the thing the intro reveals. */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--espresso);
+}
+.hero__video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 52%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 39% 50%;   /* phones: keep the glass and the stream in view */
+}
+/* The clip has a teal cast. A warm amber layer blended over it ("color" keeps the light and
+   dark of the video and swaps the hue) makes it sit with the warm photographs. */
+.hero__tint {
+  position: absolute;
+  inset: 0;
+  background: #b8652a;
+  mix-blend-mode: color;
+  opacity: 0.45;
+}
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  /* phones: the video fades into the roast under the words */
+  background:
+    linear-gradient(to bottom, rgba(23, 17, 13, 0.55) 0, rgba(23, 17, 13, 0) 18%),
+    linear-gradient(to bottom, rgba(23, 17, 13, 0) 22%, var(--roast) 52%);
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: calc(var(--header) + 1.25rem);
+}
+
+/* Welcome line: small, above the headline */
+.hero__welcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  max-width: 42rem;
+  font-size: var(--step--1);
+  color: var(--on-roast-muted);
+}
+.hero__welcome-title { color: var(--on-roast); font-weight: 500; }
+.hero__welcome-link {
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-roast);
+}
+.hero__welcome-link:hover { color: var(--ember-light); }
+
+.hero__copy {
+  margin-top: auto;
+  padding-top: 8rem;
+  padding-bottom: var(--space-4);
+}
+.hero__title {
+  font-size: clamp(2.9rem, 1rem + 9.2vw, 9rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.hero__line { display: block; }
+.hero__line--italic { font-style: italic; color: var(--ember-light); }
+.hero__lead {
+  max-width: 36rem;
+  margin: var(--space-3) 0 var(--space-3);
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--on-roast);
+}
+
+/* The facts sit at the very bottom edge of the screen, where the scroll observer would not
+   count them as "in view", so they get their own CSS entrance (it also waits for the intro). */
+.js-motion:not(.is-intro) .hero__facts,
+.js-motion.is-intro-text .hero__facts { animation: hero-in 800ms var(--ease-out) 600ms both; }
+.is-intro:not(.is-intro-text) .hero__facts { opacity: 0; }
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Facts along the bottom: hairline above, hairline between */
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline-roast);
+}
+.hero__facts > div { padding: var(--space-2) 0.75rem var(--space-3) 0; }
+.hero__facts > div + div { padding-left: 0.75rem; border-left: 1px solid var(--hairline-roast); }
+.hero__facts dt {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hero__facts dd {
+  margin-top: 0.3rem;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--on-roast-muted);
+}
+
+@media (max-width: 599.98px) {
+  .hero__facts dt { font-size: var(--step-1); }
+}
+@media (min-width: 600px) {
+  .hero__video { object-position: 25% 50%; }
+}
+
+/* Wide screens: the video is wider than the hero and pushed right, so the glass sits right of
+   centre and the words have the dark left side. A left-to-right scrim fades the video's left edge. */
+@media (min-width: 900px) {
+  .hero__video {
+    left: 30%;
+    width: 110%;
+    height: 100%;
+    object-position: 50% 75%;
+    /* the video's left edge melts into the roast instead of ending in a line */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24%);
+    mask-image: linear-gradient(to right, transparent 0, #000 24%);
+  }
+  .hero__scrim {
+    background:
+      linear-gradient(to right, var(--roast) 0, var(--roast) 28%, rgba(23, 17, 13, 0.5) 44%, rgba(23, 17, 13, 0) 62%),
+      linear-gradient(to top, rgba(23, 17, 13, 0.8) 0, rgba(23, 17, 13, 0) 38%),
+      linear-gradient(to bottom, rgba(23, 17, 13, 0.55) 0, rgba(23, 17, 13, 0) 20%);
+  }
+  .hero__copy { padding-top: 4rem; padding-bottom: var(--space-5); }
+  .hero__title { font-size: clamp(4.5rem, 6.4vw, 8.5rem); }
+  .hero__facts dd { font-size: 0.8125rem; }
+  .hero__facts { max-width: 46rem; }
+}
+
+
+/* ---------- Intro splash (intro.js switches the classes on <html>) ----------
+   Only with html.js-motion AND html.is-intro. Without them none of this applies and the
+   hero simply shows. The classes are set before the first paint (head of home.html). */
+
+.intro { display: none; }
+
+.is-intro .intro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease-out);
+}
+.is-intro-reveal .intro { opacity: 0; }   /* the mark fades while the video bursts open */
+
+.intro__mark { width: 5rem; height: 5rem; fill: none; stroke: var(--paper); }
+.intro__c1 { stroke-dasharray: 73; stroke-dashoffset: 73; animation: intro-draw 700ms var(--ease-out) 100ms forwards; }
+.intro__c2 { stroke-dasharray: 41; stroke-dashoffset: 41; animation: intro-draw 600ms var(--ease-out) 280ms forwards; }
+.intro__name {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  opacity: 0;
+  animation: intro-rise 600ms var(--ease-out) 350ms forwards;
+}
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Scroll is locked only while the intro plays */
+html.is-intro { overflow: hidden; }
+
+/* The picture layer starts as a point at the bottom centre and bursts up to cover the hero */
+.is-intro .hero__media { clip-path: circle(0% at 50% 100%); }
+.is-intro-reveal .hero__media {
+  clip-path: circle(150% at 50% 100%);
+  transition: clip-path 850ms var(--ease-out);
+}
+.is-intro .hero__video { scale: 1.12; }
+.is-intro-reveal .hero__video { scale: 1; transition: scale 1200ms var(--ease-out); }
+
+/* The headline, buttons and facts wait for is-intro-text, then use their normal reveal
+   (word by word, motion.js and style.css). !important is not needed: these selectors are stronger. */
+.is-intro:not(.is-intro-text) .hero [data-reveal] { opacity: 0; transform: translateY(24px); }
+.is-intro:not(.is-intro-text) .hero .word > span { transform: translateY(110%); }
+
+
+/* ========== 2. Statement ========== */
+
+.statement { padding-block: var(--section); }
+.statement__text {
+  max-width: 14em;
+  font-size: var(--step-5);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.statement__text em { font-style: italic; }
+.statement__photo {
+  display: inline-block;
+  width: 2em;
+  height: 0.78em;
+  margin-inline: 0.12em;
+  vertical-align: baseline;
+  object-fit: cover;
+}
+
+
+/* ========== 3. The range ========== */
+
+.range { padding-bottom: var(--section); }
+
+.range__head {
+  display: grid;
+  gap: var(--space-2);
+  align-items: end;
+  padding-bottom: var(--space-4);
+}
+.range__head .lead { max-width: 26rem; color: var(--muted); }
+
+.range__grid { display: block; }
+
+.range__list { border-bottom: 1px solid var(--rule); }
+
+/* One row = one product. On phones: photo, then number and name, then price and button. */
+.item {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) 0 var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.item__photo { aspect-ratio: 1 / 1; overflow: hidden; background: var(--oat); }
+.item__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.item__index {
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ember);
+}
+.item__name {
+  margin-top: 0.4rem;
+  font-size: var(--step-3);
+  line-height: 1;
+}
+.item__name a {
+  text-decoration: none;
+  transition: color var(--dur-mid) var(--ease-out);
+}
+.item__name .arrow { display: inline-block; width: 1.25rem; height: 1.25rem; margin-left: 0.6rem; vertical-align: 0.15em; }
+.item__tagline { max-width: 26rem; margin-top: var(--space-2); color: var(--muted); }
+.item__pack {
+  margin-top: 0.4rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.item__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.item__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+.item__price strong {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1;
+}
+.item__price s { color: var(--muted); }
+.item__off {
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+/* The big sticky photo: phones do not show it, each row has its own */
+.range__preview { display: none; }
+
+@media (min-width: 860px) {
+  .range__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .range__head .section-title { grid-column: 1 / span 7; }
+  .range__head .lead { grid-column: 9 / -1; }
+
+  .range__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: start;
+  }
+  .range__list { grid-column: 1 / span 7; }
+  .range__preview {
+    display: block;
+    grid-column: 9 / -1;
+    position: sticky;
+    top: calc(var(--header) + 2rem);
+  }
+
+  .item__photo { display: none; }
+  .item {
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    column-gap: var(--col-gap);
+    align-items: start;
+    padding: var(--space-4) 0;
+  }
+  .item__index { padding-top: 0.6rem; }
+  .item__buy {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    padding-top: 0.35rem;
+  }
+  .item__price { justify-content: flex-end; }
+
+  .range__stage {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--oat);
+  }
+  .range__shot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-in-out);
+  }
+  .range__shot.is-active { opacity: 1; }
+  .range__shot img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Shared element for the page transition: the name only on the visible photo, so each name is used once */
+  .range__shot.is-active img { view-transition-name: var(--vt); }
+}
+/* phones: every row photo carries its own name */
+@media (max-width: 859.98px) {
+  .item__photo img { view-transition-name: var(--vt); }
+}
+
+/* The arrow after the name appears on the row you point at */
+@media (min-width: 860px) and (hover: hover) {
+  .item .item__name .arrow { opacity: 0; transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-out); }
+  .item.is-active .item__name .arrow { opacity: 1; }
+}
+
+
+/* ========== 4. Offer: a printed ticket on roast ========== */
+
+.offer-band { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.offer-band__grid { display: grid; gap: var(--space-4); align-items: center; }
+.offer-band__label { color: var(--ember); }
+.offer-band__title {
+  max-width: 14ch;
+  margin-top: var(--space-2);
+  font-size: var(--step-4);
+}
+.offer-band__note { max-width: 28rem; margin-top: var(--space-2); color: var(--on-roast-muted); }
+
+.ticket {
+  position: relative;
+  display: grid;
+  color: var(--ink);
+  background: var(--paper);
+}
+.ticket__main { padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); }
+.ticket__label {
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-on-paper, #6e6258);
+}
+.ticket__code {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.2rem + 4.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+/* the perforated edge: a dashed hairline with a square notch at each end */
+.ticket__stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  border-top: 2px dashed rgba(30, 23, 18, 0.3);
+}
+.ticket__stub::before,
+.ticket__stub::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  background: var(--roast);
+}
+.ticket__stub::before { left: -1px; }
+.ticket__stub::after { right: -1px; }
+
+.ticket__copy {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.ticket__copy:hover,
+.ticket__copy:focus-visible,
+.ticket__copy.is-copied { color: var(--paper); background: var(--ink); }
+.ticket__copy:active { transform: scale(0.98); }
+
+@media (min-width: 860px) {
+  .offer-band__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .offer-band__text { grid-column: 1 / span 5; }
+  .ticket { grid-column: 7 / -1; grid-template-columns: minmax(0, 1fr) auto; }
+  .ticket__stub { border-top: 0; border-left: 2px dashed rgba(30, 23, 18, 0.3); }
+  .ticket__stub::before,
+  .ticket__stub::after { left: -8px; right: auto; }
+  .ticket__stub::before { top: -1px; }
+  .ticket__stub::after { top: auto; bottom: -1px; }
+}
+
+
+/* ========== 5. Three steps (motion.js holds this section on wide screens) ========== */
+
+.chapters {
+  position: relative;
+  background: var(--oat);
+  --hairline: rgba(30, 23, 18, 0.2);
+}
+.chapters__pin { padding: var(--section) 0; }
+.chapters__grid { display: grid; gap: var(--space-4); }
+.chapters__text .section-title { margin-top: var(--space-2); max-width: 11ch; }
+
+.chapters__steps { margin-top: var(--space-4); border-top: 1px solid var(--hairline); }
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.chapter__num {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.3;
+  color: var(--ember);
+}
+.chapter__title { font-size: var(--step-2); line-height: 1.1; }
+.chapter__body { max-width: 30rem; margin-top: 0.5rem; color: var(--muted); }
+.chapters__progress { display: none; }
+
+/* Phones and no script: the three photographs side by side under the steps */
+.chapters__frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.chapters__frame { aspect-ratio: 4 / 5; overflow: hidden; }
+.chapters__frame img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 960px) {
+  .chapters__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 7vw, 8rem);
+    align-items: center;
+  }
+}
+
+/* The held section: three screens tall, its box sticks under the header while the step changes */
+@media (min-width: 960px) {
+  .js-motion .chapters { height: 300svh; --frame-h: min(44rem, calc(100svh - var(--header) - 6rem)); }
+  .js-motion .chapters__pin {
+    position: sticky;
+    top: var(--header);
+    display: flex;
+    align-items: center;
+    height: calc(100svh - var(--header));
+    padding: 2rem 0;
+  }
+  .js-motion .chapters__frames {
+    position: relative;
+    display: block;
+    justify-self: end;
+    width: calc(var(--frame-h) * 0.8);
+    max-width: 100%;
+    height: var(--frame-h);
+  }
+  .js-motion .chapters__frame {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    opacity: 0;
+    scale: 1.05;
+    transition: opacity 700ms var(--ease-out), scale 1400ms var(--ease-out);
+  }
+  .js-motion .chapters__frame.is-active { opacity: 1; scale: 1; }
+
+  /* the current step is ink with a drawn top line; the others step back */
+  .js-motion .chapter__title,
+  .js-motion .chapter__num { transition: color 400ms var(--ease-out); }
+  .js-motion .chapter:not(.is-active) .chapter__title,
+  .js-motion .chapter:not(.is-active) .chapter__num { color: var(--muted); }
+  .js-motion .chapter::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 600ms var(--ease-out);
+  }
+  .js-motion .chapter.is-active::before { transform: scaleX(1); }
+
+  .js-motion .chapters__progress {
+    display: block;
+    height: 1px;
+    margin-top: var(--space-3);
+    background: var(--hairline);
+  }
+  .js-motion .chapters__progress span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+}
+
+
+/* ========== 6. Brew at home ========== */
+
+.brew { padding-block: var(--section); }
+.brew__top { display: grid; gap: var(--space-4); }
+.brew__intro .section-title { margin-top: var(--space-2); max-width: 12ch; }
+
+.brew__big {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 22vw, 22rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+}
+.brew__big span { color: var(--ember); }
+.brew__ratio-text { max-width: 26rem; margin-top: var(--space-3); font-size: var(--step-1); line-height: 1.45; }
+
+.brew__photo { aspect-ratio: 6 / 5; background: var(--oat); }
+
+.brew__bottom {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.brew__subtitle { font-size: var(--step-2); line-height: 1.15; }
+
+.grind { margin: var(--space-3) 0 var(--space-4); border-top: 1px solid var(--rule); }
+.grind > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.grind dd {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1;
+}
+
+.brew__instant {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  align-self: start;
+}
+.brew__instant-photo { aspect-ratio: 4 / 3; overflow: hidden; }
+.brew__instant-photo img { width: 100%; height: 100%; object-fit: cover; }
+.brew__instant p { margin-top: var(--space-1); color: var(--muted); }
+.brew__instant .link { color: var(--ink); }
+
+@media (max-width: 520px) {
+  .brew__instant { grid-template-columns: 1fr; }
+  .brew__instant-photo { max-width: 14rem; }
+}
+
+@media (min-width: 860px) {
+  .brew__top {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: center;
+  }
+  .brew__intro { grid-column: 1 / span 5; }
+  .brew__photo { grid-column: 7 / -1; }
+  .brew__bottom {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+  .brew__guide { grid-column: 1 / span 5; }
+  .brew__instant { grid-column: 8 / -1; }
+}
+
+
+/* ========== 7. Promises ========== */
+
+.promises { padding-block: var(--section); background: var(--oat); --rule: rgba(30, 23, 18, 0.2); }
+.promises__title { margin-bottom: var(--space-4); color: var(--muted); text-transform: uppercase; }
+.promises__list { display: grid; border-top: 1px solid var(--rule); }
+.promises__list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.promises__list strong {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.promises__list span { max-width: 20rem; color: var(--muted); }
+
+@media (min-width: 860px) {
+  .promises__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .promises__list li {
+    padding: var(--space-4) var(--space-3);
+    border-bottom: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .promises__list li:first-child { padding-left: 0; border-left: 0; }
+  .promises__list strong { font-size: clamp(2.25rem, 1.2rem + 3vw, 4rem); }
+}
+
+/* The sign-in link in the phone menu is not needed on wide screens (the account block has one) */
+@media (min-width: 860px) {
+  /* two classes, so it wins over the shared ".switcher a" rule in style.css */
+  .switcher .switcher__signin { display: none; }
+}
+
+/* During the intro the header waits off-stage, then fades in with the headline.
+   Opacity only: a transform on the header would trap the fixed phone menu (style.css). */
+.site-header {
+  transition:
+    transform var(--dur-mid) var(--ease-out),
+    background-color var(--dur-mid) var(--ease-out),
+    color var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out),
+    opacity 600ms var(--ease-out);
+}
+.is-intro:not(.is-intro-text) .site-header { opacity: 0; pointer-events: none; }

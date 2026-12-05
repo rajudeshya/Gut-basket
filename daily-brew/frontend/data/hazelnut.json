@@ -1,0 +1,77 @@
+{
+  "id": "hazelnut",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "short_name": "Hazelnut",
+  "tagline": "Our cold brew with natural hazelnut and a little sweetness.",
+  "pack": "200 ml × 6 pack",
+  "size": "200 ml",
+  "visual": "bottle",
+  "photo": {
+    "src": "img/serve-iced-1600.jpg",
+    "srcset": "img/serve-iced-800.jpg 800w, img/serve-iced-1600.jpg 1600w, img/serve-iced-2400.jpg 2400w",
+    "width": 2400,
+    "height": 3600,
+    "alt": "Cold brew coffee with ice in a glass mug jar on a wooden table in low window light"
+  },
+  "hero": {
+    "src": "img/product-hazelnut-1600.jpg",
+    "srcset": "img/product-hazelnut-800.jpg 800w, img/product-hazelnut-1600.jpg 1600w, img/product-hazelnut-2400.jpg 2400w",
+    "width": 2400,
+    "height": 3000,
+    "alt": "A tall double-walled glass of milky iced coffee with swirls of milk, on a dark counter beside warm wood"
+  },
+  "price": 570,
+  "mrp": 640,
+  "currency": "₹",
+  "benefits": [
+    "Natural hazelnut flavour on a smooth cold brew base",
+    "Lightly sweet: about 6 g sugar per bottle",
+    "Dairy-free and vegan"
+  ],
+  "ingredients": "Arabica coffee, water, natural hazelnut flavour, sugar.",
+  "how_to_serve": [
+    "Keep the bottle refrigerated at 2–6°C.",
+    "Shake well and pour over ice.",
+    "Add cold milk or oat milk for a hazelnut latte."
+  ],
+  "faqs": [
+    {
+      "question": "How long does it last after opening?",
+      "answer": "Finish it within 7 days of opening, and keep it refrigerated at 2–6°C. Unopened bottles last 90 days from the date on the cap."
+    },
+    {
+      "question": "How much sugar does it have?",
+      "answer": "About 6 g of sugar per bottle."
+    },
+    {
+      "question": "How much caffeine is in one bottle?",
+      "answer": "About 150 mg per 200 ml bottle."
+    },
+    {
+      "question": "Is it vegan?",
+      "answer": "Yes. All Daily Brew drinks are dairy-free and vegan."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Rahul D.",
+      "rating": 5,
+      "text": "Tastes like a café hazelnut latte once I add milk. Not too sweet."
+    },
+    {
+      "name": "Sana A.",
+      "rating": 4,
+      "text": "Lovely flavour. I wish there was a bigger bottle."
+    },
+    {
+      "name": "Vikram P.",
+      "rating": 4,
+      "text": "Good morning pick-me-up. The hazelnut is subtle, which I like."
+    }
+  ],
+  "colors": {
+    "accent": "#8A4B16",
+    "liquid": "#5A3418",
+    "label": "#F1E2CF"
+  }
+}

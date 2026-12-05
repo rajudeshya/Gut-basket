@@ -1,0 +1,77 @@
+{
+  "id": "beans",
+  "name": "Daily Brew Arabica Coffee Beans",
+  "short_name": "Arabica",
+  "tagline": "Whole Arabica beans, for brewing your own way at home.",
+  "pack": "250 g bag, whole beans",
+  "size": "250 g",
+  "visual": "bag",
+  "photo": {
+    "src": "img/brew-kettle-1600.jpg",
+    "srcset": "img/brew-kettle-800.jpg 800w, img/brew-kettle-1600.jpg 1600w, img/brew-kettle-2400.jpg 2400w",
+    "width": 2400,
+    "height": 1602,
+    "alt": "A black gooseneck pour-over kettle on a wooden table, lit by a warm side light"
+  },
+  "hero": {
+    "src": "img/product-beans-1600.jpg",
+    "srcset": "img/product-beans-800.jpg 800w, img/product-beans-1600.jpg 1600w, img/product-beans-2400.jpg 2400w",
+    "width": 2400,
+    "height": 3000,
+    "alt": "A close, full frame of dark roasted whole coffee beans"
+  },
+  "price": 399,
+  "mrp": null,
+  "currency": "₹",
+  "benefits": [
+    "100% Arabica, sold as whole beans",
+    "Grind them your way: coarse, medium or fine",
+    "Make your own cold brew in the fridge overnight"
+  ],
+  "ingredients": "100% Arabica coffee beans.",
+  "how_to_serve": [
+    "Grind coarse for cold brew and French press, medium for pour-over, fine for espresso.",
+    "For cold brew, mix 1 part coarse-ground coffee with 8 parts cold water.",
+    "Steep in the fridge for 12–16 hours, then strain and pour over ice."
+  ],
+  "faqs": [
+    {
+      "question": "How should I store the beans?",
+      "answer": "In an airtight container, away from sunlight. Use them within 4 weeks of opening."
+    },
+    {
+      "question": "Which grind should I use?",
+      "answer": "Coarse for cold brew and French press, medium for pour-over, and fine for espresso."
+    },
+    {
+      "question": "How do I make cold brew with them?",
+      "answer": "Mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain."
+    },
+    {
+      "question": "Do you sell decaf beans?",
+      "answer": "Not at the moment. We don't currently sell any decaf products."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Arjun K.",
+      "rating": 5,
+      "text": "Fresh, chocolatey beans. My French press has never tasted better."
+    },
+    {
+      "name": "Divya S.",
+      "rating": 4,
+      "text": "Great for cold brew at home. I steep mine for 14 hours."
+    },
+    {
+      "name": "Imran H.",
+      "rating": 5,
+      "text": "Smooth and not bitter, even as espresso."
+    }
+  ],
+  "colors": {
+    "accent": "#2F5D3A",
+    "liquid": "#3B2416",
+    "label": "#E4EBD9"
+  }
+}

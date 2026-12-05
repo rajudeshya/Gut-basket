@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign in · Daily Brew</title>
+  <meta name="description" content="Sign in to Daily Brew to keep your cart on this browser.">
+  <meta name="theme-color" content="#17110D">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+  <script src="motion-start.js"></script>
+</head>
+<body class="login-page">
+  <a class="skip-link" href="#login-form">Skip to sign-in form</a>
+
+  <!-- The brand sits on the photo: no header row of its own -->
+  <header class="site-header site-header--over">
+    <div class="site-header__inner">
+      <a class="brand" href="home.html" aria-label="Daily Brew, home">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <circle cx="14" cy="14" r="11.5" stroke-width="2"/><circle cx="14" cy="14" r="6.5" stroke-width="1.2"/>
+        </svg>
+        <span class="brand__name">Daily Brew</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="login">
+    <figure class="login__photo">
+      <!-- 2400x3600 original. The photo is about 58vw wide, so a 2x screen gets the 2400 file. -->
+      <img src="img/login-1600.jpg"
+           srcset="img/login-800.jpg 800w, img/login-1600.jpg 1600w, img/login-2400.jpg 2400w"
+           sizes="(min-width: 860px) 58.4vw, 100vw" width="2400" height="3600"
+           alt="A coffee roaster with a large cooling tray of freshly roasted beans in a warm, dim roastery"
+           fetchpriority="high">
+      <figcaption class="login__caption">
+        <span class="label">The roastery</span>
+        <p>Roasted in small batches.</p>
+      </figcaption>
+    </figure>
+
+    <section class="login__panel" aria-labelledby="form-title">
+      <!-- novalidate: login.js shows its own error messages under each field -->
+      <form id="login-form" class="login__form" novalidate>
+        <p class="label login__item" style="--i: 0">Welcome back</p>
+        <h1 id="form-title" class="login__title login__item" style="--i: 1">Sign in</h1>
+        <p class="login__lead login__item" style="--i: 2">Keep your cart on this browser between visits.</p>
+
+        <div class="login__item" style="--i: 3">
+          <label class="field__label" for="login-id">Login ID</label>
+          <input id="login-id" class="field" name="login-id" type="text" autocomplete="username"
+                 autocapitalize="none" spellcheck="false" required aria-describedby="login-id-error">
+          <p id="login-id-error" class="field__error"></p>
+        </div>
+
+        <div class="login__item" style="--i: 4">
+          <label class="field__label" for="password">Password</label>
+          <div class="password">
+            <input id="password" class="field" name="password" type="password"
+                   autocomplete="current-password" required aria-describedby="password-error">
+            <button id="toggle-password" class="password__toggle" type="button" aria-pressed="false">Show</button>
+          </div>
+          <p id="password-error" class="field__error"></p>
+        </div>
+
+        <label class="remember login__item" style="--i: 5">
+          <input id="remember" type="checkbox">
+          Keep me signed in on this device
+        </label>
+
+        <button class="btn btn--wide login__item" style="--i: 6" type="submit">
+          <span class="btn__label" data-label="Sign in">Sign in</span>
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </button>
+
+        <p class="guest login__item" style="--i: 7">
+          Just looking? <a id="guest-link" class="link" href="./">Continue as guest</a>
+        </p>
+
+        <div class="login__note login__item" style="--i: 8">
+          <p class="login__demo">Demo account: <code>demo</code> / <code>brew1234</code></p>
+          <p>This is a check in your browser, not real security. Your password is never saved.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>

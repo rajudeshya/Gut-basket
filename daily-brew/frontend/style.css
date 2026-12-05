@@ -1,0 +1,1341 @@
+/* style.css: the SHARED base of every Daily Brew page.
+   Tokens, reset, layout helpers, buttons, header, footer, cart drawer, chat,
+   forms, the offer ribbon and the motion system. Nothing page-specific lives here:
+   home.css, product.css and login.css add their own sections on top.
+
+   The look: a specialty coffee house in print. Warm paper, dark roast, one ember
+   accent. Bodoni Moda for headlines, Hanken Grotesk for everything you read.
+   Square edges, hairlines instead of boxes, no gradients, no shadows.
+
+   Contents
+     1. Tokens            5. Header                  9. Chat (chat.js)
+     2. Reset and base    6. Footer                 10. Forms
+     3. Layout helpers    7. Offer ribbon           11. Motion (reveals, parallax, page fade)
+     4. Buttons and links 8. Cart drawer (cart.js)  12. Small pages and reduced motion */
+
+
+/* ========== 1. Tokens ========== */
+
+:root {
+  /* Palette */
+  --roast: #17110d;          /* dark sections, hero, footer */
+  --espresso: #2a1d16;       /* a raised surface on roast */
+  --paper: #f2ece3;          /* the page */
+  --oat: #e4dbcd;            /* alternate sections */
+  --ink: #1e1712;            /* text on paper */
+  --muted: #6e6258;          /* secondary text on paper (AA on paper) */
+  --ember: #a8431e;          /* the one accent on paper */
+  --ember-light: #d9703f;    /* the accent on roast */
+  --error: #9b2c1f;
+  --on-roast: var(--paper);
+  --on-roast-muted: rgba(242, 236, 227, 0.68);
+
+  /* Hairlines and field borders */
+  --hairline: var(--oat);                      /* on paper */
+  --hairline-roast: rgba(242, 236, 227, 0.14); /* on roast */
+  --field-border: rgba(30, 23, 18, 0.55);
+
+  /* Fonts */
+  --font-display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --font-text: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+
+  /* Fluid type scale: each step is a clamp() between a phone size and a desktop size */
+  --step--1: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);  /* labels, small print */
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);        /* body */
+  --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);      /* lead text */
+  --step-2: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --step-3: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  --step-4: clamp(2.5rem, 1.5rem + 5vw, 5rem);             /* section titles */
+  --step-5: clamp(3.25rem, 1.8rem + 7.2vw, 7rem);
+  --step-6: clamp(4rem, 1.5rem + 11vw, 9rem);              /* hero display */
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --section: clamp(5rem, 10vw, 10rem);   /* vertical padding of a section */
+
+  /* Layout */
+  --gut: clamp(1.25rem, 4vw, 4rem);                  /* page gutter */
+  --wrap: min(100% - 2 * var(--gut), 90rem);         /* content width: 1440px max */
+  --col-gap: clamp(1rem, 2vw, 2rem);
+  --header: 4rem;                                    /* header height (4.5rem from 860px) */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 350ms;
+  --dur-slow: 800ms;
+}
+
+@media (min-width: 860px) {
+  :root { --header: 4.5rem; }
+}
+
+
+/* ========== 2. Reset and base ========== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* The hidden attribute always wins over a display rule (scripts show and hide parts with it). */
+[hidden] { display: none !important; }
+
+html {
+  scroll-padding-top: calc(var(--header) + 1rem);  /* anchor jumps land below the header */
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+/* motion.js sets these while the mobile menu is open; the cart is a modal dialog */
+html.is-menu-open,
+html:has(dialog[open]) { overflow: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+
+/* Headlines: Bodoni, regular weight, tight. Size comes from a step, never from bold. */
+h1, h2, h3,
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.display { font-size: var(--step-5); }
+.display--xl { font-size: var(--step-6); }
+/* emphasis words inside a headline are set in italic */
+h1 em, h2 em, h3 em, .display em { font-style: italic; }
+
+::selection { color: var(--paper); background: var(--ember); }
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gut);
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--ink);
+  transform: translateY(-300%);
+}
+.skip-link:focus { transform: none; }
+
+
+/* ========== 3. Layout helpers ========== */
+
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+/* A 12-column grid. Children place themselves with grid-column: 1 / span 7 and so on.
+   On phones set grid-column: 1 / -1 so each child takes the full row. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.section { padding-block: var(--section); }
+.section--oat { background: var(--oat); --hairline: rgba(30, 23, 18, 0.16); }
+
+/* A dark section: roast ground, paper text, light hairlines. The tokens are
+   re-pointed, so --muted and --hairline are right for whatever sits inside. */
+.section--roast {
+  --muted: var(--on-roast-muted);
+  --hairline: var(--hairline-roast);
+  --ember: var(--ember-light);   /* the accent that reads on roast */
+  color: var(--on-roast);
+  background: var(--roast);
+}
+
+/* Small label: uppercase, tracked, 12px */
+.label {
+  display: block;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-title { font-size: var(--step-4); }
+
+.lead {
+  max-width: 38rem;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.hairline {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+
+/* ========== 4. Buttons and links ========== */
+
+/* Text link: a faint line at rest, a solid line draws in from the left on hover.
+   Footer links get the same treatment. */
+.link,
+.footer__cols a,
+.footer__legal a {
+  color: inherit;
+  text-decoration: none;
+  padding-bottom: 2px;
+  background:
+    linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 30%, transparent), color-mix(in srgb, currentColor 30%, transparent)) left bottom / 100% 1px no-repeat;
+  transition: background-size var(--dur-mid) var(--ease-out);
+}
+.link:hover,
+.footer__cols a:hover,
+.footer__legal a:hover { background-size: 100% 1px, 100% 1px; }
+
+/* The arrow in a button or link: nudges 4px on hover */
+.arrow {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+/* One button family. Square edges. Markup:
+     <a class="btn"><span class="btn__label" data-label="Shop cold brew">Shop cold brew</span><svg class="arrow">...</svg></a>
+   On hover the label slides up and out while a copy (the ::after, read from
+   data-label) slides in from below. A plain <button class="btn">Text</button>
+   with no .btn__label works too; it just has no slide. */
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-border: var(--ink);
+  --btn-hover-bg: var(--ember);
+  --btn-hover-fg: var(--paper);
+  --btn-hover-border: var(--ember);
+  --slide: 2.25rem;               /* how far the label travels: more than half the button height */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 1px solid var(--btn-border);
+  border-radius: 0;
+  overflow: clip;                  /* the sliding label is cut off at the button's edge */
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+.btn__label {
+  position: relative;
+  display: block;
+  transition: translate var(--dur-mid) var(--ease-out);
+}
+.btn__label::after {
+  content: attr(data-label);
+  content: attr(data-label) / "";   /* the copy is decoration: screen readers skip it */
+  position: absolute;
+  left: 0;
+  top: var(--slide);
+}
+
+.btn--light {                      /* paper on roast */
+  --btn-bg: var(--paper);
+  --btn-fg: var(--roast);
+  --btn-border: var(--paper);
+  --btn-hover-bg: var(--ember-light);
+  --btn-hover-fg: var(--roast);
+  --btn-hover-border: var(--ember-light);
+}
+.btn--ghost,
+.btn--secondary {                  /* 1px outline on paper; fills with ink on hover */
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-border: var(--ink);
+  --btn-hover-bg: var(--ink);
+  --btn-hover-fg: var(--paper);
+  --btn-hover-border: var(--ink);
+}
+.btn--ghost-light {                /* 1px outline on roast */
+  --btn-bg: transparent;
+  --btn-fg: var(--paper);
+  --btn-border: rgba(242, 236, 227, 0.45);
+  --btn-hover-bg: var(--paper);
+  --btn-hover-fg: var(--roast);
+  --btn-hover-border: var(--paper);
+}
+.btn--wide { width: 100%; }
+
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-hover-fg);
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn__label,
+  .btn:focus-visible .btn__label { translate: 0 calc(-1 * var(--slide)); }
+  .btn:hover .arrow,
+  .btn:focus-visible .arrow,
+  a:hover > .arrow { transform: translateX(4px); }
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+
+/* ========== 5. Header ==========
+   Markup:
+     <header class="site-header [site-header--over]">
+       <div class="wrap site-header__inner">
+         <a class="brand">...</a>
+         <nav class="switcher" id="site-nav">...</nav>
+         <div class="account">greeting, link, cart button, menu button</div>
+   The colours come from three variables, so each variant only swaps them. */
+
+.site-header {
+  --hdr-fg: var(--ink);
+  --hdr-bg: var(--paper);
+  --hdr-line: var(--hairline);
+  --hdr-accent: var(--ember);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: var(--hdr-fg);
+  background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-line);
+  transition:
+    transform var(--dur-mid) var(--ease-out),
+    background-color var(--dur-mid) var(--ease-out),
+    color var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out);
+}
+/* No view-transition-name and no transform at rest: a transformed header would
+   trap the fixed mobile menu inside itself. */
+.site-header.is-hidden { transform: translateY(-100%); }
+
+/* Over a dark hero: transparent, paper text, floats on top of the page */
+.site-header--over {
+  position: fixed;
+  inset: 0 0 auto 0;
+}
+.site-header--over:not(.is-solid) {
+  --hdr-fg: var(--paper);
+  --hdr-bg: transparent;
+  --hdr-line: transparent;
+  --hdr-accent: var(--ember-light);
+}
+/* While the phone menu is open the whole header reads as part of the roast overlay */
+.site-header:has(.switcher.is-open) {
+  --hdr-fg: var(--paper);
+  --hdr-bg: transparent;
+  --hdr-line: transparent;
+  --hdr-accent: var(--ember-light);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header);
+}
+
+.brand {
+  position: relative;
+  z-index: 2;                        /* stays above the phone menu overlay */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+}
+.brand__mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+}
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Page links: small tracked capitals with an underline that draws from the left.
+   The current page keeps its underline, in ember. */
+.switcher a {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+.switcher a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+.switcher a:hover::after,
+.switcher a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.switcher a[aria-current="page"]::after {
+  height: 2px;
+  background: var(--hdr-accent);
+  transform: scaleX(1);
+}
+
+/* Greeting, account link, cart button, menu button */
+.account {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.account__greeting {
+  display: none;
+  font-size: var(--step--1);
+  opacity: 0.7;
+}
+.account__link {
+  padding: 0.5rem 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+.account__link:hover { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
+
+/* The cart button reads "Cart (0)". The brackets are drawn here, so write
+   Cart <span id="cart-count" class="cart-pill__count">0</span> in the HTML. */
+.cart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.cart-pill:hover {
+  color: var(--hdr-bg, var(--paper));
+  background: var(--hdr-fg);
+}
+/* transparent header: fall back to a solid colour for the hover text */
+.site-header--over:not(.is-solid) .cart-pill:hover { color: var(--roast); }
+.cart-pill:active { transform: scale(0.98); }
+.cart-pill__count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.cart-pill__count::before { content: "("; }
+.cart-pill__count::after { content: ")"; }
+/* motion.js adds .is-bumped when the number changes */
+.cart-pill__count.is-bumped { animation: bump 360ms var(--ease-out); }
+@keyframes bump { 40% { transform: scale(1.3); } }
+
+/* Phone menu button (motion.js toggles aria-expanded). Hidden on wide screens. */
+.menu-toggle {
+  min-height: 2.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+.menu-toggle__close { display: none; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__open { display: none; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__close { display: inline; }
+
+/* Phones: the links hide behind the menu button and open as a full-screen roast overlay */
+@media (max-width: 859.98px) {
+  .site-header__inner { gap: 0.75rem; }
+  .brand__name { font-size: 1.25rem; }
+  .account { gap: 0.6rem; }
+  .account__link { display: none; }  /* put a Sign in link in the menu overlay instead (see notes) */
+
+  .switcher { display: none; }
+  .switcher.is-open {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: var(--header) var(--gut) var(--gut);
+    color: var(--paper);
+    background: var(--roast);
+  }
+  .switcher.is-open a {
+    padding: 0.35rem 0;
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-transform: none;
+    animation: menu-in 600ms var(--ease-out) both;
+  }
+  .switcher.is-open a:nth-child(2) { animation-delay: 60ms; }
+  .switcher.is-open a:nth-child(3) { animation-delay: 120ms; }
+  .switcher.is-open a:nth-child(4) { animation-delay: 180ms; }
+  .switcher.is-open a:nth-child(5) { animation-delay: 240ms; }
+  .switcher.is-open a::after { bottom: 0.2rem; }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@media (min-width: 520px) and (max-width: 859.98px) {
+  .account__link { display: inline; }
+}
+
+@media (min-width: 860px) {
+  .menu-toggle { display: none; }
+  .switcher {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    gap: 2.25rem;
+    translate: -50% 0;
+  }
+}
+@media (min-width: 1100px) {
+  .account__greeting:not(:empty) { display: block; }
+}
+@media (min-width: 860px) and (max-width: 1099.98px) {
+  .switcher { gap: 1.5rem; }
+}
+
+
+/* ========== 6. Footer ==========
+   Order: .footer__close (CTA), .footer__cols, .footer__name, .footer__legal.
+   Pages may leave any block out. */
+
+.site-footer {
+  padding: var(--section) 0 1.5rem;
+  overflow-x: clip;
+  color: var(--on-roast);
+  background: var(--roast);
+}
+.site-footer ::selection { background: var(--ember-light); }
+.site-footer :focus-visible { outline-color: var(--ember-light); }
+
+.footer__close {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+  padding-bottom: var(--section);
+}
+.footer__close h2 {
+  max-width: 14ch;
+  font-size: var(--step-4);
+}
+.footer__close p {
+  max-width: 34rem;
+  margin-top: var(--space-2);
+  color: var(--on-roast-muted);
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4) var(--col-gap);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--hairline-roast);
+}
+.footer__cols h3 {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--on-roast-muted);
+}
+.footer__cols li + li { margin-top: 0.4rem; }
+.footer__cols .footer__muted { color: var(--on-roast-muted); }
+
+/* The wordmark, as wide as the content and no wider: 18vw up to a cap */
+.footer__name {
+  display: block;
+  padding: var(--space-3) 0 var(--space-2);
+  border-top: 1px solid var(--hairline-roast);
+  font-family: var(--font-display);
+  font-size: min(18vw, 18rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--on-roast);
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline-roast);
+  font-size: var(--step--1);
+  color: var(--on-roast-muted);
+}
+
+@media (min-width: 768px) {
+  .footer__close { grid-template-columns: 1fr auto; }
+}
+
+
+/* ========== 7. Offer ribbon (index.html; script.js shows it inside the offer dates) ========== */
+
+.offer {
+  position: relative;
+  z-index: 11;
+  padding: 0.6rem var(--gut);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--on-roast);
+  background: var(--roast);
+}
+.offer__text { display: inline; }
+.offer__code {
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ember-light);
+}
+.offer__note {
+  display: inline;
+  margin-left: 0.75rem;
+  color: var(--on-roast-muted);
+}
+/* Phones: the note gets its own line instead of breaking mid-sentence after the code */
+@media (max-width: 720px) {
+  .offer__note { display: block; margin-left: 0; margin-top: 0.15rem; }
+}
+
+
+/* ========== 8. Cart drawer (cart.js) ==========
+   A <dialog id="cart" class="cart"> that slides in from the right.
+   @starting-style gives the opening its start point and allow-discrete lets the
+   closing slide play before the dialog is removed; older browsers just snap. */
+
+.cart {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(30rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--hairline);
+  border-radius: 0;
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--paper);
+  transform: translateX(100%);
+  transition:
+    transform 320ms var(--ease-out),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+.cart[open] {
+  display: flex;
+  flex-direction: column;
+  transform: none;
+}
+@starting-style {
+  .cart[open] { transform: translateX(100%); }
+}
+.cart::backdrop {
+  background: rgba(23, 17, 13, 0);
+  transition:
+    background-color 320ms var(--ease-out),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+.cart[open]::backdrop { background: rgba(23, 17, 13, 0.5); }
+@starting-style {
+  .cart[open]::backdrop { background: rgba(23, 17, 13, 0); }
+}
+
+.cart__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+}
+.cart__title { font-size: var(--step-2); }
+
+/* Square close buttons (cart and chat) */
+.cart__close,
+.chat__close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  font-size: 1.375rem;
+  line-height: 1;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.cart__close:hover { color: var(--paper); background: var(--ink); }
+.cart__close:active,
+.chat__close:active { transform: scale(0.96); }
+
+.cart__message:not(:empty) {
+  margin: 1rem 1.5rem 0;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--ember);
+  font-weight: 500;
+  background: var(--oat);
+}
+
+.cart__empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4) 1.5rem;
+}
+.cart__empty p {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+
+.cart__items { padding: 0 1.5rem; }
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.cart-item__name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.15;
+}
+.cart-item__total {
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cart-item__meta {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.cart-item__controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+}
+
+/* − 2 + : one square outlined control */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--field-border);
+}
+.qty button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 0;
+  font-size: 1.125rem;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.qty button:hover:not(:disabled) { color: var(--paper); background: var(--ink); }
+.qty button:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty__value {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-item__remove {
+  min-height: 2.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.cart-item__remove:hover { color: var(--error); }
+
+.cart__summary {
+  display: grid;
+  gap: 1rem;
+  margin-top: auto;
+  padding: 1.5rem;
+}
+
+.coupon { display: flex; gap: 0.5rem; }
+.coupon__input { flex: 1; min-width: 0; text-transform: uppercase; }
+.coupon__input::placeholder { text-transform: none; }
+.coupon__apply {
+  flex: none;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.coupon__apply:hover { color: var(--paper); background: var(--ink); }
+.coupon__apply:active { transform: scale(0.98); }
+.coupon__status { margin-top: -0.5rem; font-size: 0.875rem; font-weight: 500; }
+.coupon__status.is-ok { color: var(--ink); }
+.coupon__status.is-error { color: var(--error); }
+
+.totals {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+.totals div { display: flex; justify-content: space-between; }
+.totals dd { font-variant-numeric: tabular-nums; }
+.totals__total {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+}
+.cart__hint { font-size: 0.875rem; color: var(--muted); }
+.cart__hint:empty { display: none; }
+.cart__note { font-size: var(--step--1); text-align: center; color: var(--muted); }
+
+
+/* ========== 9. Brew Buddy chat (chat.js) ==========
+   A square paper panel with hairlines, opened by a small roast label bottom-right. */
+
+.chat-launcher {
+  position: fixed;
+  right: var(--gut);
+  bottom: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--roast);
+  border-radius: 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--roast);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.chat-launcher::before {           /* the ring from the logo */
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--ember-light);
+  border-radius: 50%;
+}
+.chat-launcher:hover { background: var(--espresso); border-color: var(--ember-light); }
+.chat-launcher:active { transform: scale(0.98); }
+
+/* Phones: a small square with only the ring, so it does not cover the text it floats over.
+   font-size: 0 hides the words on screen; screen readers still read "Ask Brew Buddy". */
+@media (max-width: 600px) {
+  .chat-launcher {
+    justify-content: center;
+    width: 3rem;
+    min-height: 3rem;
+    padding: 0;
+    font-size: 0;
+  }
+  .chat-launcher::before { width: 1.1rem; height: 1.1rem; border-width: 2px; }
+}
+
+.chat {
+  position: fixed;
+  right: 0.5rem;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  height: min(38rem, calc(100dvh - 1rem));
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  transform-origin: bottom right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat:not([hidden]) { animation: chat-open var(--dur-mid) var(--ease-out); }
+  .chat__msg { animation: msg-in var(--dur-mid) var(--ease-out); }
+}
+@keyframes chat-open { from { opacity: 0; transform: translateY(12px); } }
+@keyframes msg-in { from { opacity: 0; transform: translateY(8px); } }
+
+.chat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem 1rem 1.25rem;
+  color: var(--paper);
+  background: var(--roast);
+}
+.chat__title { font-size: var(--step-2); }
+.chat__sub { font-size: var(--step--1); color: var(--on-roast-muted); }
+.chat__close:hover { color: var(--roast); background: var(--paper); }
+
+.chat__log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  padding: 1.1rem;
+}
+.chat__msg {
+  max-width: 88%;
+  padding: 0.7rem 0.95rem;
+  border-left: 2px solid var(--ember);
+  background: var(--oat);
+}
+.chat__msg--user {
+  align-self: flex-end;
+  border-left: 0;
+  color: var(--paper);
+  background: var(--roast);
+}
+.chat__msg--waiting { color: var(--muted); font-style: italic; }
+.chat__msg--error { border-left-color: var(--error); }
+.chat__text {
+  white-space: pre-wrap;   /* keep the model's line breaks */
+  line-height: 1.5;
+}
+.chat__meta {
+  margin-top: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.chat__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1.1rem 0.75rem;
+}
+.chat__chip {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  font-size: 0.875rem;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.chat__chip:hover { color: var(--paper); background: var(--ink); }
+.chat__chip:active { transform: scale(0.98); }
+
+.chat__form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--ink);
+}
+.chat__send {
+  flex: none;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.chat__send:hover { background: var(--ember); border-color: var(--ember); }
+.chat__send:active { transform: scale(0.98); }
+.chat__send:disabled { opacity: 0.5; cursor: wait; }
+
+@media (min-width: 560px) {
+  .chat {
+    left: auto;
+    right: var(--gut);
+    bottom: 1.25rem;
+    width: 26rem;
+    height: min(38rem, calc(100dvh - 2.5rem));
+  }
+}
+
+
+/* ========== 10. Forms ========== */
+
+.field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  font: inherit;
+  font-size: 1rem;   /* 16px, so phones never zoom the page */
+  color: var(--ink);
+  background: #fbf8f3;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.field:focus {
+  border-color: var(--ember);
+  outline: 2px solid var(--ember);
+  outline-offset: 0;
+}
+.field[aria-invalid="true"] { border-color: var(--error); }
+
+.field__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.field__error {
+  min-height: 1.4em;  /* keeps the form from jumping when a message appears */
+  margin: 0.3rem 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--error);
+}
+
+/* Square checkbox: 1px box, ink fill with a paper tick when ticked */
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.5rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.remember input {
+  appearance: none;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  background: #fbf8f3 center / 0.8rem no-repeat;
+  cursor: pointer;
+}
+.remember input:checked {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l3 3 5-6.5' fill='none' stroke='%23f2ece3' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+/* Password field with a Show/Hide text button inside it */
+.password { position: relative; }
+.password .field { padding-right: 5rem; }
+.password__toggle {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  translate: 0 -50%;
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+}
+.password__toggle:hover { color: var(--ember); }
+
+
+/* ========== 11. Motion ==========
+   motion.js adds .is-in once a block scrolls into view. Everything is hidden only
+   under html.js-motion (set by motion-start.js when motion is allowed), so with
+   scripts off or reduced motion all content simply shows.
+     [data-reveal]          fade and rise 24px        (--i sets a stagger step)
+     [data-reveal="words"]  headline rises word by word out of a mask
+     [data-reveal="photo"]  clip-path opens upward, image settles from 1.08 */
+
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js-motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.js-motion [data-reveal="photo"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js-motion [data-reveal="photo"] img {
+  scale: 1.08;
+  transition: scale 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js-motion [data-reveal="photo"].is-in { clip-path: inset(0); }
+.js-motion [data-reveal="photo"].is-in img { scale: 1; }
+
+/* motion.js wraps each word in <span class="word"><span>...</span></span> and numbers it (--w) */
+.js-motion [data-reveal="words"] { opacity: 1; transform: none; }
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.15em 0;   /* letters reach past a tight line height: room inside the mask */
+  margin: -0.15em 0;
+}
+.word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--w, 0) * 50ms + var(--i, 0) * 90ms);
+}
+.is-in .word > span { transform: none; }
+
+/* Parallax on photographs, never on text. Native scroll-driven animation, no script.
+   Put data-parallax on a frame that has its own height (aspect-ratio or a set height)
+   and overflow hidden; the image inside is 80px taller and drifts +-40px. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-parallax] { position: relative; overflow: hidden; }
+    [data-parallax] img {
+      position: absolute;
+      left: 0;
+      top: -40px;
+      width: 100%;
+      height: calc(100% + 80px);
+      object-fit: cover;
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes parallax {
+  from { translate: 0 -40px; }
+  to { translate: 0 40px; }
+}
+
+/* Page transitions: pages cross-fade over 350ms. A shared element (the product
+   photo) is named view-transition-name: product-<id> on both pages and glides. */
+@view-transition { navigation: auto; }
+
+::view-transition-group(*) {
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(root) { animation-duration: 350ms; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+
+/* ========== 12. Small shared pages, status messages, reduced motion ========== */
+
+/* A product that could not load */
+.load-error {
+  width: var(--wrap);
+  margin: var(--space-5) auto;
+  padding: 1.5rem;
+  border: 1px solid var(--ink);
+  border-left: 3px solid var(--error);
+  font-weight: 500;
+  background: var(--oat);
+}
+
+/* "Classic added to cart" / "Products could not be loaded" (home.js) */
+.home-status {
+  min-height: 1.6em;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Photograph credits (credits.html) */
+.credits { padding: var(--section) 0; }
+.credits > * { max-width: 48rem; }
+.credits .lead { margin: 1rem 0 var(--space-4); }
+.credits__list {
+  margin-bottom: var(--space-4);
+  border-top: 1px solid var(--ink);
+}
+.credits__list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--muted);
+}
+.credits__list span { display: block; margin-bottom: 0.25rem; color: var(--ink); }
+.credits__list a { color: inherit; }
+
+/* Reduced motion: no transitions, no animations, no page fades, no parallax */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

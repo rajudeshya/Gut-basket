@@ -1,0 +1,77 @@
+{
+  "id": "classic",
+  "name": "Daily Brew Classic Cold Brew",
+  "short_name": "Classic",
+  "tagline": "Arabica and water, steeped slow. Nothing else.",
+  "pack": "200 ml × 6 pack",
+  "size": "200 ml",
+  "visual": "bottle",
+  "photo": {
+    "src": "img/serve-iced-1600.jpg",
+    "srcset": "img/serve-iced-800.jpg 800w, img/serve-iced-1600.jpg 1600w, img/serve-iced-2400.jpg 2400w",
+    "width": 2400,
+    "height": 3600,
+    "alt": "Cold brew coffee with ice in a glass mug jar on a wooden table in low window light"
+  },
+  "hero": {
+    "src": "img/product-classic-1600.jpg",
+    "srcset": "img/product-classic-800.jpg 800w, img/product-classic-1600.jpg 1600w, img/product-classic-2400.jpg 2400w",
+    "width": 2400,
+    "height": 3000,
+    "alt": "A short glass of black cold brew over ice cubes on a weathered stone table against a dark background"
+  },
+  "price": 540,
+  "mrp": 600,
+  "currency": "₹",
+  "benefits": [
+    "Smooth and low on bitterness, steeped cold for hours",
+    "No added sugar and no preservatives",
+    "Ready to drink, straight from the fridge"
+  ],
+  "ingredients": "Arabica coffee, water.",
+  "how_to_serve": [
+    "Keep the bottle refrigerated at 2–6°C.",
+    "Shake well and pour over a glass full of ice.",
+    "Drink it black, or add cold milk for an iced latte."
+  ],
+  "faqs": [
+    {
+      "question": "How long does it last after opening?",
+      "answer": "Finish it within 7 days of opening, and keep it refrigerated at 2–6°C. Unopened bottles last 90 days from the date on the cap."
+    },
+    {
+      "question": "How much caffeine is in one bottle?",
+      "answer": "About 150 mg per 200 ml bottle."
+    },
+    {
+      "question": "Is it vegan?",
+      "answer": "Yes. It is dairy-free and vegan, with no added sugar."
+    },
+    {
+      "question": "Is Cash on Delivery available?",
+      "answer": "Yes, for orders up to ₹2,000, with a ₹30 COD fee."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Priya S.",
+      "rating": 5,
+      "text": "Smooth, not bitter at all. I keep a bottle at my desk for the afternoon slump."
+    },
+    {
+      "name": "Arjun M.",
+      "rating": 4,
+      "text": "Great taste black. A little strong for me, so I add milk."
+    },
+    {
+      "name": "Neha K.",
+      "rating": 5,
+      "text": "Finally a cold brew without sugar. Arrived well packed and cold."
+    }
+  ],
+  "colors": {
+    "accent": "#1F5A7A",
+    "liquid": "#3B2416",
+    "label": "#DCE9EF"
+  }
+}
